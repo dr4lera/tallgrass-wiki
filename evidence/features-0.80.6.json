@@ -1,0 +1,66 @@
+{
+  "version": "0.80.6",
+  "reviewedOn": "2026-12-03",
+  "guideIds": [
+    "glitched",
+    "mirage",
+    "rare-variants",
+    "full-art-cards",
+    "live-3v3",
+    "coop-tower",
+    "pc-stacks",
+    "community-hub",
+    "weekly-events",
+    "mythic-shop",
+    "golden-leaf",
+    "winter-wonder",
+    "blackjack",
+    "ranked",
+    "friend-battles",
+    "safari-zone",
+    "day-care",
+    "day-care-odds",
+    "events-overview",
+    "timed-events",
+    "pc-boxes",
+    "pc-search",
+    "catch-rules",
+    "prism-altar",
+    "auction-house",
+    "night-market",
+    "tower",
+    "tower-hard-mode",
+    "game-corner",
+    "guilds",
+    "training",
+    "supporters",
+    "style",
+    "pokeradar",
+    "saves-online",
+    "cloud-saves",
+    "achievements",
+    "spectral",
+    "friends-trading",
+    "whats-new",
+    "about"
+  ],
+  "officialReleaseRange": "0.73.0–0.80.6",
+  "sources": [
+    "https://github.com/SoulStackStudio/tallgrass/releases"
+  ],
+  "clientInspection": {
+    "files": [
+      "dist/assets/index-Iq8p8D_c.js",
+      "dist/assets/battle-1UrvlTyN.js",
+      "dist/assets/phone-Bp7VFYWf.js"
+    ],
+    "scope": "inert patch-note data and focused feature routines; no game save, account or online actions",
+    "winter": "Client UI confirms Workshop, Advent and Light the Tree; their live configuration was not queried."
+  },
+  "limits": [
+    "Catalog remains at 0.69.0.",
+    "Forge model remains at 0.72.2 defaults.",
+    "Legacy calculators omit Mirage and Glitched sources.",
+    "Live event availability, prices, limits and rewards may differ."
+  ]
+}
