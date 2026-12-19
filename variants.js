@@ -33,6 +33,7 @@ function currentOddsState(level){
   st.p.shiny*=a;for(const t of ['umbral','prismana','gilded','glitched'])st.p[t]*=a*b;st.p.spectral*=a*b*c;
  }
  if(valueOf('#mirage-active','true')==='false')st.p.mirage=0;
+ if(valueOf('#odds-gilded')==='off')st.p.gilded=0;
  st.p=Object.fromEntries(VARIANT_TRAITS.map(t=>[t,clampProbability(st.p[t])]));
  if(s==='daycare'){
  st.baseGlitched=breedingVariantOdds({wildBase:r.marginal.shiny.probability,perfectBase:r.marginal.perfect.probability,parents:{glitched:+valueOf('#parents-glitched',0)},islands:valueOf('#parents-islands')==='true',glitchedUnlocked:true,lookMultiplier:+valueOf('#event-shiny',1),crystalMultiplier:+valueOf('#event-crystal',1)}).glitched;
