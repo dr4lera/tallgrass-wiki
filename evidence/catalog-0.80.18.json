@@ -1,0 +1,23 @@
+{
+  "version": "0.80.18",
+  "source": "Official packaged client assets",
+  "counts": {
+    "species": 1373,
+    "moves": 649,
+    "abilities": 310,
+    "costumes": 76,
+    "cosmetics": 388,
+    "achievements": 160,
+    "titles": 569,
+    "bounties": 34
+  },
+  "stableMoveIds": true,
+  "remainingLegacyTables": [],
+  "readPrivateSave": false,
+  "formulas": {
+    "breeding": "0.80.18 eQ and seasonal/unlock gates",
+    "stats": "Individual stats before ability, team and field modifiers",
+    "forge": "0.80.18 defaults checked; live overrides not queried"
+  },
+  "preview": "Official normal/Shiny/costume first-frame artwork with illustrative layered variant effects"
+}

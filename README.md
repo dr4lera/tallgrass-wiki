@@ -2,20 +2,18 @@
 
 Published at https://dr4lera.github.io/tallgrass-wiki/ . Static HTML, CSS and JavaScript; no account connection or game writes.
 
-## Feature refresh through 0.80.6
+## Refresh through 0.80.18
 
-`updates.json` supplies 41 reviewed guides, including 12 new feature guides. `app.js` merges those entries into the baseline catalog before building routes and search. New coverage includes Glitched, Mirage, Full Art cards/Card Rush/Card Bloom, Live 3v3, Co-op Tower, PC stacks, Community, weekly events, Winter Wonder, the Golden Leaf archive, Mythic/Supporter shops and Blackjack.
+Packaged 0.80.18 assets supply Pokémon/form and costume data, moves with stable wiki IDs, abilities, learnsets, held items, Style metadata, achievements, line titles and bounty templates. Official releases from 0.80.7–0.80.18 support the guide refresh. See evidence/catalog-0.80.18.json for counts and coverage.
 
-Open `#/looks` for the rare-look combination explorer. It counts cosmetic layers and describes source restrictions; it does not estimate encounter probabilities. Spectral and Mirage share one seasonal slot.
+Breeding, odds, Safari and the team builder include Mirage and Glitched. The breeding tool handles natural/forged parent bonuses, different origins, a single seasonal slot, eligible family unlocks, 50%/100% event costume inheritance and 96 layered cosmetic previews per outcome. Different baby families can have different Glitched eligibility.
 
-Official releases and focused, inert 0.80.6 client inspection support the new guides. `evidence/features-0.80.6.json` records scope and limits. Online event configuration was not queried, so live recipes, prices, dates and rewards remain in the game's own display.
+The team builder supports level, effective IVs, Power, battle nature, variants and static held-item stat boosts, plus signature and fallback type Leaders. It is a planner, not a calibrated raid damage simulator. Individual stats exclude ability, team, stage and field effects.
 
-## Reference and calculator boundaries
+## Boundaries
 
-The complete species/move/item catalog retains its last 0.69.0 extraction. Forge remains a 0.72.2 default-settings planner; it does not read server configuration. The existing odds, breeding and Safari models retain their original formulas and omit newer Mirage, Glitched and costume rules. Visible coverage notices distinguish these tools from current feature guides.
+Live event settings, prices, shop stock, unlock eligibility and ownership stay authoritative in-game. Client event dates are defaults and can be overridden by the server. Full Art cards are a separate card property; layered sprite previews are illustrative effects over official artwork, not pixel-exact card renders. Forge only infuses Shiny/Void/Prismatic and its live server settings can differ.
 
-## Local checks
+## Checks and preview
 
-Run `python3 -m http.server 8766 --bind 127.0.0.1`, then visit `http://127.0.0.1:8766/#/looks`.
-
-Run `node tests/features.cjs` for guide links, metadata and cosmetic stack counts. Run `node tests/forge.cjs` for the preserved Forge formulas, Dust transitions and queue checks. Run `node --check app.js` and `node --check looks.js` for syntax.
+Run node tests/variants.cjs, node tests/features.cjs and node tests/forge.cjs from this directory. Run python3 -m http.server 8768 --bind 127.0.0.1, then visit http://127.0.0.1:8768/#/breeding .

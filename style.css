@@ -34,3 +34,13 @@
 
 /* Current-look explorer */
 .look-controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1.5rem 0}.look-toggle{display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;font-size:1rem;cursor:pointer}.look-toggle input{width:1.15rem;height:1.15rem;accent-color:var(--green)}.look-season{display:grid;gap:.4rem;font-size:1rem}.look-season select{font:inherit;padding:.7rem;max-width:100%}.look-result{padding:1.5rem;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.look-result h2{overflow-wrap:anywhere}.look-count{font-size:1.4rem;font-weight:700}.model-boundary p{max-width:80ch}@media(max-width:600px){.look-controls{gap:.6rem}.look-toggle{padding:.7rem}.look-result{padding:1rem}}
+/* Illustrative rare-look effects share one component across tools. */
+.baby-sprite.baby-mirage{filter:drop-shadow(0 3px 7px #fba26888)}
+.baby-mirage img{filter:sepia(.35) saturate(1.45) hue-rotate(325deg);animation:mirage-waver 3s ease-in-out infinite}
+.baby-heat{position:absolute;inset:0;pointer-events:none;background:linear-gradient(15deg,#f7bc7525,transparent 45%,#ef82a225);mask-image:var(--baby-mask);mask-size:contain;mask-repeat:no-repeat;mask-position:center}
+.baby-glitch{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 4px,#35f39355 4px 5px,transparent 5px 9px,#ce47ff55 9px 10px);mask-image:var(--baby-mask);mask-size:contain;mask-repeat:no-repeat;mask-position:center;animation:glitch-lines 1.8s steps(3) infinite}
+.baby-glitched img{filter:drop-shadow(-2px 0 #24ee9660) drop-shadow(2px 0 #c947ee60)}
+.baby-mirage.baby-glitched img{filter:sepia(.35) saturate(1.45) hue-rotate(325deg) drop-shadow(-2px 0 #24ee9660) drop-shadow(2px 0 #c947ee60)}
+@keyframes mirage-waver{50%{transform:translateX(1px) skewX(1deg)}}
+@keyframes glitch-lines{50%{transform:translateX(2px);opacity:.6}}
+@media(prefers-reduced-motion:reduce){.baby-mirage img,.baby-glitch{animation:none}}

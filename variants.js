@@ -1,0 +1,64 @@
+'use strict';
+const VARIANT_TRAITS=['shiny','umbral','prismana','perfect','alpha','costume','spectral','mirage','gilded','glitched'];
+const PARENT_TRAITS=['shiny','umbral','prismana','perfect','alpha','spectral','mirage','gilded','glitched'];
+const valueOf=(id,fallback='')=>document.querySelector(id)?.value??fallback;
+const clampProbability=x=>Math.max(0,Math.min(1,Number(x)||0));
+// 0.80.18 eQ(): natural parent bonuses, separate seasonal slot, and eligible baby-family unlock.
+function breedingVariantOdds({wildBase,perfectBase,parents={},islands=false,knot=false,spectral=false,glitchedUnlocked=false,costume=0,lookMultiplier=1,crystalMultiplier=1,seasonMultiplier=1}){
+ const base=wildBase*1.5*(islands?2:1),count=t=>Math.max(0,Math.min(2,+parents[t]||0)),p={};
+ p.shiny=base+count('shiny')/128;p.umbral=base/3+count('umbral')/384;p.prismana=base/8+count('prismana')/1024;
+ p.perfect=(perfectBase+count('perfect')/48)*(knot?3:1);p.alpha=count('alpha')/64;p.costume=costume;
+ p.spectral=spectral?(base/8+count('spectral')/1024)/10:0;
+ p.mirage=count('mirage')?wildBase/10*count('mirage'):0;
+ p.gilded=count('gilded')?(base/8+count('gilded')/1024)/2:0;
+ p.glitched=glitchedUnlocked?(base/8+count('glitched')/1024)/6:0;
+ p.shiny*=lookMultiplier;for(const t of ['umbral','prismana','gilded','glitched'])p[t]*=lookMultiplier*crystalMultiplier;
+ p.spectral*=lookMultiplier*crystalMultiplier*seasonMultiplier;
+ for(const t of Object.keys(p))p[t]=clampProbability(p[t]);
+ // The client picks the first successful eligible seasonal layer: Spectral precedes Mirage.
+ p.mirage*=1-p.spectral;return p;
+}
+function currentOddsState(level){
+ const st=legacyOddsState(level),s=st.source,rank=+valueOf('#odds-rank',0),charm=level??+valueOf('#odds-charm',0),r=D.odds.wildByRankCharm.find(r=>r.rankId===rank&&r.charmLevel===charm);
+ const unlocked=valueOf('#glitch-unlocked','false')==='true';
+ if(s==='daycare'){
+  const parents=Object.fromEntries(PARENT_TRAITS.map(t=>[t,+valueOf('#parents-'+t,0)]));
+  st.p=breedingVariantOdds({wildBase:r.marginal.shiny.probability,perfectBase:r.marginal.perfect.probability,parents,islands:valueOf('#parents-islands')==='true',knot:valueOf('#parents-knot')==='true',spectral:spectralActive(),glitchedUnlocked:unlocked,costume:+valueOf('#parents-costume',0),lookMultiplier:+valueOf('#event-shiny',1),crystalMultiplier:+valueOf('#event-crystal',1),seasonMultiplier:+valueOf('#event-season',1)});
+ }else{
+  st.p.mirage=s==='safari'&&valueOf('#mirage-active','true')==='true'?st.p.prismana/30:0;
+  const eligible=['wild','safari','costume','gift','tower','prize','costumeoutbreak','guest'].includes(s);
+  st.p.glitched=eligible&&unlocked?st.p.prismana/6:0;
+  if(s==='safari')st.p.mirage*=1-st.p.spectral;
+  const a=+valueOf('#event-shiny',1),b=+valueOf('#event-crystal',1),c=+valueOf('#event-season',1);
+  st.p.shiny*=a;for(const t of ['umbral','prismana','gilded','glitched'])st.p[t]*=a*b;st.p.spectral*=a*b*c;
+ }
+ if(valueOf('#mirage-active','true')==='false')st.p.mirage=0;
+ st.p=Object.fromEntries(VARIANT_TRAITS.map(t=>[t,clampProbability(st.p[t])]));
+ if(s==='daycare'){
+ st.baseGlitched=breedingVariantOdds({wildBase:r.marginal.shiny.probability,perfectBase:r.marginal.perfect.probability,parents:{glitched:+valueOf('#parents-glitched',0)},islands:valueOf('#parents-islands')==='true',glitchedUnlocked:true,lookMultiplier:+valueOf('#event-shiny',1),crystalMultiplier:+valueOf('#event-crystal',1)}).glitched;
+ if(typeof breedingCurrentFacts!=='undefined'&&breedingCurrentFacts?.ok&&document.querySelector('#breeding-builders')){st.familyStates=breedingCurrentFacts.babies.map(b=>({...babyVariantState(b,st),share:b.share}));for(const t of VARIANT_TRAITS)st.p[t]=st.familyStates.reduce((n,f)=>n+f.share*f.p[t],0);}
+ }st.gildedRoll=st.p.gilded;return st;
+}
+function variantPatternChance(st,traits,chosen){
+ if(st.familyStates)return st.familyStates.reduce((n,f)=>n+f.share*variantPatternChance(f,traits,chosen),0);
+ const p=st.p,older=['shiny','umbral','prismana'],selected=older.filter(t=>chosen.includes(t));let chance=1;
+ if(st.exclusive)chance=selected.length>1?0:selected.length?p[selected[0]]:Math.max(0,1-older.reduce((n,t)=>n+p[t],0));
+ else for(const t of older)if(traits.includes(t))chance*=chosen.includes(t)?p[t]:1-p[t];
+ for(const t of traits.filter(t=>!older.includes(t)&&!['spectral','mirage'].includes(t)))chance*=chosen.includes(t)?p[t]:1-p[t];
+ const spectral=chosen.includes('spectral'),mirage=chosen.includes('mirage');if(spectral&&mirage)return 0;
+ if(traits.includes('spectral')&&traits.includes('mirage'))chance*=spectral?p.spectral:mirage?p.mirage:Math.max(0,1-p.spectral-p.mirage);
+ else if(traits.includes('spectral'))chance*=spectral?p.spectral:1-p.spectral;
+ else if(traits.includes('mirage'))chance*=mirage?p.mirage:1-p.mirage;
+ return Math.max(0,chance);
+}
+function variantControls(){return `<div class="filters"><label>Glitched baby/target family<select id="glitch-unlocked"><option value="false">Not unlocked / not eligible</option><option value="true">Unlocked and eligible (including server delay)</option></select></label><label>Mirage availability<select id="mirage-active"><option value="true">Active Safari / inherited from Mirage parent</option><option value="false">Inactive / not eligible</option></select></label><label>Live Shiny event multiplier<input id="event-shiny" type="number" min="1" max="100" step="0.1" value="1"></label><label>Live crystal multiplier<input id="event-crystal" type="number" min="1" max="100" step="0.1" value="1"></label><label>Live seasonal multiplier<input id="event-season" type="number" min="1" max="100" step="0.1" value="1"></label></div><p class="small-note">Use the game’s current My odds and event display for eligibility and multipliers. Glitched needs the baby’s family unlocked (normally 10,000 sightings), an eligible online roll, and the client’s 10-minute unlock delay. A Glitched parent adds a bonus; it does not bypass the unlock. For mixed families, set the per-baby eligibility below. Spectral and Mirage occupy one slot and cannot occur together. Mirage requires a Mirage parent in Day Care; its inherited chance does not receive the different-islands or live crystal/seasonal bonus.</p>`;}
+const babyGlitchEligibility=new Map();
+function babyVariantState(b,st){const p={...st.p,costume:b.costume?1:0};const allowed=babyGlitchEligibility.get(b.slug)??(valueOf('#glitch-unlocked')==='true');if(!allowed)p.glitched=0;else if(st.baseGlitched!=null)p.glitched=st.baseGlitched;else if(!p.glitched){const rank=+valueOf('#odds-rank',0),c=+valueOf('#odds-charm',0),r=D.odds.wildByRankCharm.find(r=>r.rankId===rank&&r.charmLevel===c);p.glitched=breedingVariantOdds({wildBase:r.marginal.shiny.probability,perfectBase:r.marginal.perfect.probability,parents:{glitched:+valueOf('#parents-glitched',0)},islands:valueOf('#parents-islands')==='true',glitchedUnlocked:true,lookMultiplier:+valueOf('#event-shiny',1),crystalMultiplier:+valueOf('#event-crystal',1)}).glitched;}const {familyStates,...rest}=st;return {...rest,p,gildedRoll:p.gilded};}
+function filteredVariantChance(def,st){let total=0;const inclusive=valueOf('#odds-match')==='inclusive';for(let mask=0;mask<2**VARIANT_TRAITS.length;mask++){const chosen=VARIANT_TRAITS.filter((t,i)=>mask&(1<<i));if(!def.requires.every(t=>chosen.includes(t))||!inclusive&&def.excludes.some(t=>chosen.includes(t)))continue;if(['perfect','alpha','costume','spectral','mirage','gilded','glitched'].some(t=>valueOf('#require-'+t)==='yes'&&!chosen.includes(t)||valueOf('#require-'+t)==='no'&&chosen.includes(t)))continue;total+=variantPatternChance(st,VARIANT_TRAITS,chosen)}return total;}
+function currentLookChance(def,st){return st.source==='daycare'&&typeof breedingCurrentFacts!=='undefined'&&breedingCurrentFacts?.ok&&document.querySelector('#breeding-builders')?breedingCurrentFacts.babies.reduce((n,b)=>n+b.share*filteredVariantChance(def,babyVariantState(b,st)),0):filteredVariantChance(def,st);}
+function costumeEligible(c,now=Date.now()){
+ if(!c||c.once||c.boss||['pikachu-gift','eevee-cosy','psyduck-lights','shuckle-gift'].includes(c.slug))return false;
+ if(c.event==='winter26'){const early=c.slug.endsWith('-snow');const start=early?'2026-12-01T00:00:00Z':'2026-12-18T00:00:00Z';return now>=Date.parse(start)&&now<Date.parse('2026-12-26T00:00:00Z');}
+ if(c.event==='golden_leaf')return now>=Date.parse('2026-11-18T00:00:00Z')&&now<Date.parse('2026-11-29T00:00:00Z');
+ return !c.event&&now<Date.parse(D.breedingRules.costumeInheritance.endsAtUtc);
+}
