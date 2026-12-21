@@ -34,5 +34,27 @@
     "No ownership or acquisition check",
     "No fusion or multiplayer helper contribution UI",
     "Other wiki catalogs retain their separately stated versions"
-  ]
+  ],
+  "recommendedKeldeo": {
+    "nativePreview": {
+      "average": 98427,
+      "middle80": [
+        96012,
+        99000
+      ],
+      "trials": 36
+    },
+    "heldOutValidation": {
+      "average": 96782,
+      "middle80": [
+        96190,
+        99000
+      ],
+      "trials": 512,
+      "reached50000": 500,
+      "reached99000": 445
+    },
+    "finalOrdersCompared": 24,
+    "extraParity": "24 native-vs-extracted battles exactly matched, including owned Mega Mewtwo Y activation"
+  }
 }

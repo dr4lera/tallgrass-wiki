@@ -7,86 +7,94 @@
   "seed": "g1020808",
   "slots": [
     {
-      "slug": "shaymin_sky",
-      "level": 100,
-      "power": 0,
-      "ivs": [
-        29,
-        2,
-        20,
-        25,
-        11,
-        26
+      "slug": "tapu_lele",
+      "level": 99,
+      "moves": [
+        254,
+        126,
+        310,
+        109
       ],
-      "nature": 20,
-      "ability": 0,
       "held": "metronome",
       "shiny": false,
-      "umbral": true,
-      "prismana": false,
-      "perfect": false,
-      "moves": [
-        352,
-        9,
-        122,
-        287
-      ]
-    },
-    {
-      "slug": "shaymin_sky",
-      "level": 100,
-      "power": 0,
       "ivs": [
-        3,
-        23,
-        10,
-        7,
-        29,
-        15
-      ],
-      "nature": 19,
-      "ability": 0,
-      "held": "scope_lens",
-      "shiny": false,
-      "prismana": true,
-      "perfect": false,
-      "moves": [
-        352,
-        9,
-        122,
-        287
-      ]
-    },
-    {
-      "slug": "solgaleo",
-      "level": 99,
-      "power": 0,
-      "ivs": [
-        27,
-        29,
-        31,
-        11,
+        8,
         30,
-        30
+        8,
+        22,
+        13,
+        11
       ],
-      "nature": 1,
+      "nature": 4,
       "ability": 0,
-      "held": "binding_band",
+      "power": 0,
+      "perfect": false
+    },
+    {
+      "slug": "mewtwo",
+      "level": 100,
+      "moves": [
+        311,
+        305,
+        122,
+        414
+      ],
+      "held": "scope_lens",
+      "mega": "mewtwonite_y",
       "shiny": false,
       "umbral": false,
-      "prismana": false,
-      "perfect": false,
+      "prismana": true,
+      "ivs": [
+        13,
+        15,
+        29,
+        24,
+        1,
+        10
+      ],
+      "nature": 16,
+      "ability": 0,
+      "power": 0,
+      "perfect": false
+    },
+    {
+      "slug": "flapple",
+      "level": 100,
       "moves": [
-        406,
-        148,
-        473,
-        464
-      ]
+        302,
+        224,
+        169,
+        4
+      ],
+      "held": "binding_band",
+      "shiny": false,
+      "alpha": true,
+      "ivs": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "nature": 9,
+      "ability": 2,
+      "power": 6,
+      "perfect": true
     },
     {
       "slug": "venusaur",
       "level": 100,
-      "power": 9,
+      "moves": [
+        282,
+        299,
+        422,
+        281
+      ],
+      "held": "light_clay",
+      "costume": "venusaur-pumpkin",
+      "shiny": false,
+      "prismana": true,
       "ivs": [
         14,
         29,
@@ -97,17 +105,8 @@
       ],
       "nature": 13,
       "ability": 0,
-      "held": "light_clay",
-      "costume": "venusaur-pumpkin",
-      "shiny": false,
-      "prismana": true,
-      "perfect": false,
-      "moves": [
-        282,
-        299,
-        422,
-        281
-      ]
+      "power": 9,
+      "perfect": false
     }
   ]
 }
