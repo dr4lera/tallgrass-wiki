@@ -26,3 +26,5 @@ assert(!fs.readFileSync("breeding-all-pens.js","utf8").includes("data-pen-eggs")
 assert.equal(run('combinedPenVariantChance([1/64],[1])'),1/64);
 
 assert.equal(run('decodeBreedingPens(encodeBreedingPens(Array(5).fill(pens[0]))).length'),5);assert.equal(run('BREEDING_PEN_LIMIT'),5);
+
+assert.deepEqual(Array.from(run("breedingSpeedValues('nanny')")),[1,1.25,1.35,1.4,1.45,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2]);assert.deepEqual(Array.from(run("breedingSpeedValues('hearth')")),[1,1.5,1.75,1.85,2,2.1,2.25,2.35,2.5,2.6,2.75,2.85,3]);console.log('PASS all 16 Nanny and 13 Hearth speed choices, including 1.95x.');
