@@ -9,13 +9,13 @@ function breedingOddsMarkup(chance){
 }
 function breedingCompact(n){for(const [v,name] of [[1e12,'trillion'],[1e9,'billion'],[1e6,'million']])if(n>=v)return `${Number((n/v).toPrecision(3)).toLocaleString('en-US')} ${name}`;return Number(n.toPrecision(4)).toLocaleString('en-US',{maximumFractionDigits:3});}
 function breedingPenFields(){return [...document.querySelectorAll('#content input[id],#content select[id]')].filter(e=>/^(breed-(?!pen|seen)|odds-|parents-|require-|event-|glitch-unlocked|mirage-active)/.test(e.id));}
-function captureBreedingPen(){return {fields:Object.fromEntries(breedingPenFields().map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])),families:Object.fromEntries(babyGlitchEligibility)};}
+function captureBreedingPen(){return {eggs:breedingPens[breedingActivePen]?.eggs??1,fields:Object.fromEntries(breedingPenFields().map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])),families:Object.fromEntries(babyGlitchEligibility)};}
 function cleanBreedingPen(p){
  if(!p||typeof p!=='object'||!p.fields||typeof p.fields!=='object')throw Error('Invalid pen settings.');
  const fields={};for(const [id,v] of Object.entries(p.fields)){if(id.length>80||!/^(breed-|odds-|parents-|require-|event-|glitch-unlocked|mirage-active)/.test(id))continue;if(typeof v==='boolean'||typeof v==='string'&&v.length<=120)fields[id]=v;}
- return {fields,families:Object.fromEntries(Object.entries(p.families||{}).filter(([k,v])=>D.breedingRules.species.some(p=>p.slug===k)&&typeof v==='boolean'))};
+ return {eggs:Math.max(0,Math.min(1000000,Math.floor(Number(p.eggs??1)||0))),fields,families:Object.fromEntries(Object.entries(p.families||{}).filter(([k,v])=>D.breedingRules.species.some(p=>p.slug===k)&&typeof v==='boolean'))};
 }
-function saveActiveBreedingPen(){if(breedingPenBusy||!breedingPens.length||!$('#breeding-builders'))return;breedingPens[breedingActivePen]=captureBreedingPen();try{localStorage.setItem('tg-wiki-breeding-pens-v1',JSON.stringify({v:1,pens:breedingPens,active:breedingActivePen}));}catch{}renderBreedingPenTabs();}
+function saveActiveBreedingPen(){if(breedingPenBusy||!breedingPens.length||!$('#breeding-builders'))return;breedingPens[breedingActivePen]=captureBreedingPen();try{localStorage.setItem('tg-wiki-breeding-pens-v1',JSON.stringify({v:1,pens:breedingPens,active:breedingActivePen}));}catch{}renderBreedingPenTabs();renderAllBreedingPens();}
 function renderBreedingPenTabs(){const el=$('#breed-pen-tabs');if(!el)return;el.innerHTML=breedingPens.map((p,i)=>`<button class="btn ${i===breedingActivePen?'':'secondary'}" data-pen-index="${i}" aria-pressed="${i===breedingActivePen}"><span>Pen ${i+1}</span><small>${esc(p.fields['breed-mon-0']||'Parent 1')} + ${esc(p.fields['breed-mon-1']||'Parent 2')}</small></button>`).join('');el.querySelectorAll('[data-pen-index]').forEach(b=>b.onclick=()=>switchBreedingPen(+b.dataset.penIndex));$('#breed-add-pen').disabled=breedingPens.length>=BREEDING_PEN_LIMIT;$('#breed-remove-pen').disabled=breedingPens.length===1;}
 function applyBreedingPen(p){
  breedingPenBusy=true;try{babyGlitchEligibility.clear();for(const [k,v] of Object.entries(p.families))babyGlitchEligibility.set(k,v);
@@ -24,12 +24,12 @@ function applyBreedingPen(p){
  // Species changes rebuild their costume options before restoring the selected costumes.
  [0,1].forEach(i=>readBreedingParent(i));for(const [id,v] of Object.entries(p.fields))if(id.startsWith('breed-costume-'))apply(id,v);
  [0,1].forEach(i=>{if($('#breed-mirage-'+i).checked)$('#breed-spectral-'+i).checked=false;});syncBreeding();
- }finally{breedingPenBusy=false;}renderBreedingPenTabs();
+ }finally{breedingPenBusy=false;}renderBreedingPenTabs();renderAllBreedingPens();
 }
 function switchBreedingPen(index){if(index<0||index>=breedingPens.length)return;saveActiveBreedingPen();breedingActivePen=index;applyBreedingPen(breedingPens[index]);saveActiveBreedingPen();}
 const BREEDING_SHARE_FIELDS=[...[0,1].flatMap(i=>['mon','costume','island','nature','item',...PARENT_TRAITS,'forged-shiny','forged-umbral','forged-prismana'].map(k=>`breed-${k}-${i}`)),...['origin-bonus','warmer','nanny'].map(k=>'breed-'+k),...['source','rank','charm','season','gilded','match','target'].map(k=>'odds-'+k),...PARENT_TRAITS.map(k=>'parents-'+k),...['islands','knot','costume'].map(k=>'parents-'+k),...['perfect','alpha','costume','spectral','mirage','gilded','glitched'].map(k=>'require-'+k),...['shiny','crystal','season'].map(k=>'event-'+k),'glitch-unlocked','mirage-active'];
-function encodeBreedingPens(pens){const compact={v:2,p:pens.map(p=>[BREEDING_SHARE_FIELDS.map(k=>p.fields[k]??null),p.families])};return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(compact)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function decodeBreedingPens(encoded){if(encoded.length>100000)throw Error('Pen link is too large.');let parsed=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(encoded.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(parsed.v===2&&Array.isArray(parsed.p))parsed={v:1,pens:parsed.p.map(p=>{if(!Array.isArray(p)||!Array.isArray(p[0]))throw Error('Invalid pen settings.');return {fields:Object.fromEntries(p[0].slice(0,BREEDING_SHARE_FIELDS.length).flatMap((v,i)=>v===null?[]:[[BREEDING_SHARE_FIELDS[i],v]])),families:p[1]};})};if(parsed.v!==1||!Array.isArray(parsed.pens)||!parsed.pens.length||parsed.pens.length>BREEDING_PEN_LIMIT)throw Error('Unsupported pen link.');return parsed.pens.map(cleanBreedingPen);}
+function encodeBreedingPens(pens){const compact={v:2,p:pens.map(p=>[BREEDING_SHARE_FIELDS.map(k=>p.fields[k]??null),p.families,p.eggs??1])};return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(compact)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function decodeBreedingPens(encoded){if(encoded.length>100000)throw Error('Pen link is too large.');let parsed=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(encoded.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(parsed.v===2&&Array.isArray(parsed.p))parsed={v:1,pens:parsed.p.map(p=>{if(!Array.isArray(p)||!Array.isArray(p[0]))throw Error('Invalid pen settings.');return {fields:Object.fromEntries(p[0].slice(0,BREEDING_SHARE_FIELDS.length).flatMap((v,i)=>v===null?[]:[[BREEDING_SHARE_FIELDS[i],v]])),families:p[1],eggs:p[2]??1};})};if(parsed.v!==1||!Array.isArray(parsed.pens)||!parsed.pens.length||parsed.pens.length>BREEDING_PEN_LIMIT)throw Error('Unsupported pen link.');return parsed.pens.map(cleanBreedingPen);}
 function breedingPensURL(){saveActiveBreedingPen();return `${location.origin}${location.pathname}#/breeding/${encodeBreedingPens(breedingPens)}`;}
 function setupBreedingPens(){
  syncBreeding();const initial=captureBreedingPen();let notice='';
@@ -40,7 +40,7 @@ function setupBreedingPens(){
  $('#breed-share-pens').onclick=async()=>{const url=breedingPensURL();try{await navigator.clipboard.writeText(url);$('#breed-pen-status').textContent='Link copied: all pens, parents, filters and family unlocks. Use Preview / download image to attach the actual PNG in chat.';}catch{$('#breed-pen-status').textContent='Copy this link: '+url;}};
  $('#breed-export-pens').onclick=()=>exportBreedingPens(false);
  const share=document.createElement('button');share.className='btn secondary';share.id='breed-share-images';share.textContent='Share preview image';share.onclick=()=>exportBreedingPens(true);$('#breed-export-pens').after(share);
- $('#content').addEventListener('change',e=>{if(e.target.id==='glitch-unlocked'){babyGlitchEligibility.clear();updateOdds();}saveActiveBreedingPen();});$('#content').addEventListener('input',saveActiveBreedingPen);
+ $('#content').addEventListener('change',e=>{if(e.target.id==='glitch-unlocked'){babyGlitchEligibility.clear();updateOdds();}saveActiveBreedingPen();});$('#content').addEventListener('input',e=>{if(!e.target.hasAttribute('data-pen-eggs'))saveActiveBreedingPen();});
  if(notice)$('#breed-pen-status').textContent=notice;
 }
 function breedingSheetLayout(count,headerHeight=490){
