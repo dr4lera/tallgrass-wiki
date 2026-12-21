@@ -1,0 +1,26 @@
+{
+  "version": "0.81.2",
+  "checkedOn": "2026-12-21",
+  "source": "Installed client JZ egg formula and Sprite seasonal palettes; offline read-only extraction",
+  "nativeFormulaCases": 216,
+  "nativeFormulaCaseCoverage": [
+    "12 ranks",
+    "Charm 0 / 5 / 15",
+    "0 / 1 / 2 natural parents",
+    "same / different catch islands",
+    "Destiny Knot",
+    "Glitched gate and parent term",
+    "Gilded parent term",
+    "Mirage parent term"
+  ],
+  "optimizedVsExhaustiveCases": 768,
+  "previews": "Only nonzero exact combinations; up to 96 looks per baby family. Seasonal palettes use client constants; other layered effects remain illustrative.",
+  "sharing": "8 pens maximum; sanitized versioned URL state; local persistence; PNG of only nonzero outcomes per selected pen; no personalized social link embed backend",
+  "boundaries": [
+    "Live multipliers and server eligibility supplied by user",
+    "Unlock delay must have elapsed",
+    "Full Art probability is not simulated",
+    "90% egg counts are statistical estimates",
+    "No private save read or game writes"
+  ]
+}

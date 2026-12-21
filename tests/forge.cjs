@@ -8,7 +8,7 @@ for(let mask=1;mask<8;mask++)for(let cats=0;cats<4;cats++)close(F.transitions(ma
 close(F.forecast(1,'any',1,0,c).probability,.0882);close(F.forecast(1,7,1,0,c).probability,.0018);close(F.forecast(1,'any',10,0,c).probability,1-Math.pow(1-.0882,10));
 const triple=F.forecast(1,7,10,0,c);assert.ok(triple.gross>F.forecast(1,'any',10,0,c).gross,'projection updates cost after a hit');close(triple.state.reduce((a,b)=>a+b),1);assert.equal(F.forecast(7,7,100,0,c).gross,0);
 let q=F.queue(1500,900,0,1000,7);assert.equal(q.now,100);assert.equal(q.later,1400);assert.equal(q.days,2);assert.equal(F.queue(101,1000,6900,1000,7).fits,false);
-assert.ok(d.guides.find(g=>g.id==='prism-altar'));assert.ok(d.guides.find(g=>g.id==='auction-house'));assert.ok(d.guides.find(g=>g.id==='mummy-giratina'));assert.equal(d.forge.verifiedVersion,'0.80.18');
+assert.ok(d.guides.find(g=>g.id==='prism-altar'));assert.ok(d.guides.find(g=>g.id==='auction-house'));assert.ok(d.guides.find(g=>g.id==='mummy-giratina'));assert.equal(d.forge.verifiedVersion,'0.81.2');
 // Corroborate pure cost/chance/Dust equations against the actual bounded shipped code.
 const raw=fs.readFileSync('tests/altar-reference.txt','utf8');const extract=(start,end)=>{const a=raw.indexOf(start),b=raw.indexOf(end,a);return raw.slice(a,b<0?undefined:b);};
 const reference=vm.createContext({el:()=>({cfg:c}),Wr:e=>F.count(e.mask),zT:e=>F.keys.filter(k=>e.mask&F.bits[k]),tMe:e=>e.forged||0,MD:(e,k)=>!!(e.mask&F.bits[k]),H0:e=>!!e.perfect,F0:['s','v','p'],z0:{s:1,v:2,p:4}});

@@ -1,0 +1,38 @@
+{
+  "version": "0.81.2",
+  "source": "Official packaged client assets",
+  "counts": {
+    "species": 1373,
+    "moves": 649,
+    "abilities": 310,
+    "costumes": 76
+  },
+  "stableMoveIds": true,
+  "remainingLegacyTables": [
+    "cosmetics",
+    "achievements",
+    "titles",
+    "bounties"
+  ],
+  "readPrivateSave": false,
+  "checkedOn": "2026-12-21",
+  "latestOfficialRelease": "0.81.2",
+  "unchangedExtractedTables": [
+    "config",
+    "roles",
+    "heldItems",
+    "items",
+    "ranks",
+    "seasons",
+    "safari",
+    "encounters",
+    "upgrades",
+    "typeLeaders",
+    "dexSpecies",
+    "mythicals",
+    "cosmetics",
+    "fullArtCostumes"
+  ],
+  "spriteFramesChecked": 1902,
+  "spriteFramesChanged": 0
+}

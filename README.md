@@ -2,11 +2,17 @@
 
 Published at https://dr4lera.github.io/tallgrass-wiki/ . Static HTML, CSS and JavaScript; no account connection or game writes.
 
-## Refresh through 0.80.18
+## Refresh through 0.81.2
+
+The official release feed was checked on December 21, 2026; latest: 0.81.2. Catalogs were refreshed from that installed client. Shared configuration, encounters, ranks, items, upgrades, Safari and cosmetics match the earlier extraction. New guides cover Professor duplicate handling, Stack all and Hard Mode changes. Achievement/bounty tables retain their own verification dates. See evidence/catalog-0.81.2.json and evidence/breeding-0.81.2.json.
+
+Breeding supports up to eight independently saved pens and one link for the complete setup. The main export is a single PNG showing only possible outcomes for the selected pen, including its baby families, parents, trait filters and per-egg odds. Personalized social link embeds require a server; GitHub Pages only hosts the editable client, so the PNG can be copied/downloaded and attached separately.
+
+## Earlier 0.80.18 refresh
 
 Packaged 0.80.18 assets supply Pokémon/form and costume data, moves with stable wiki IDs, abilities, learnsets, held items, Style metadata, achievements, line titles and bounty templates. Official releases from 0.80.7–0.80.18 support the guide refresh. See evidence/catalog-0.80.18.json for counts and coverage.
 
-Breeding, odds, Safari and the team builder include Mirage and Glitched. The breeding tool handles natural/forged parent bonuses, different origins, a single seasonal slot, eligible family unlocks, 50%/100% event costume inheritance and 96 layered cosmetic previews per outcome. Different baby families can have different Glitched eligibility.
+Breeding, odds, Safari and the team builder include Mirage and Glitched. The breeding tool handles natural/forged parent bonuses, different origins, a single seasonal slot, eligible family unlocks, 50%/100% event costume inheritance and up to 96 layered cosmetic previews per outcome, with zero-chance looks hidden. Different baby families can have different Glitched eligibility.
 
 The team builder supports level, effective IVs, Power, battle nature, variants and static held-item stat boosts, plus signature and fallback type Leaders. It is a planner, not a calibrated raid damage simulator. Individual stats exclude ability, team, stage and field effects.
 
@@ -16,7 +22,7 @@ Live event settings, prices, shop stock, unlock eligibility and ownership stay a
 
 ## Checks and preview
 
-Run node tests/variants.cjs, node tests/features.cjs and node tests/forge.cjs from this directory. Run python3 -m http.server 8768 --bind 127.0.0.1, then visit http://127.0.0.1:8768/#/breeding .
+Run node tests/breeding-pens.cjs, node tests/variants.cjs, node tests/features.cjs and node tests/forge.cjs from this directory. Run python3 -m http.server 8768 --bind 127.0.0.1, then visit http://127.0.0.1:8768/#/breeding .
 
 ## Raid simulator (combat model 0.81.2)
 
@@ -24,6 +30,6 @@ Open `#/raid-builder` for boss selection, four squad slots, legal moves, six IVs
 
 The baseline regression fixture matches a live preview exactly at 56,778 average and 49,593–65,015 middle-80% range using its original 60-trial stopping point. The Keldeo example now loads the stronger recommended build: its native 36-trial estimate is 98,427 average, 96,012–99,000 middle-80% range. Standard UI runs use a fixed chosen count; differing counts need not reproduce that rounded preview. A second legal moveset also matches the native engine. See evidence/raid-0.81.2.json. The extracted modules retain native combat declarations and required rarity/form bootstraps, excluding app startup statements. The only adapter hook supplies user-defined genes for hypothetical individuals.
 
-Run `node tests/raid.mjs` and the existing feature/variant/forge tests from this directory. Serve through HTTP(S); module workers do not run from file://. Fusion and multiplayer helpers are explicitly outside this tool. Hypothetical variants, abilities and forms do not establish ownership or obtainability. Other reference catalogs have not been relabeled as 0.81.2.
+Run `node tests/raid.mjs` and the existing feature/variant/forge tests from this directory. Serve through HTTP(S); module workers do not run from file://. Fusion and multiplayer helpers are explicitly outside this tool. Hypothetical variants, abilities and forms do not establish ownership or obtainability. Reference catalog coverage is recorded separately in data.json.
 
 The recommended Keldeo squad was subsequently equipped through the game UI. All sixteen moves were pinned, the exact held items and Mega Y saved, and the settled in-game preview matched 98,427 (96,012–99,000). The builder includes this setup note; this confirms a preview rather than a completed raid attack.

@@ -21,6 +21,7 @@ function setupRareLooks(){
   if(selected.includes('gilded'))tips.push('Gilded eligibility depends on the source. Altar marks and naturally found looks are tracked separately.');
   tips.push('A triple-or-higher stack is not a countdown. Source eligibility, boosts and each selected layer determine its odds.');
   document.getElementById('look-result').innerHTML=`<span class="eyebrow">${model.count>=3?'Triple-or-higher cosmetic stack':model.count===2?'Double cosmetic stack':'Cosmetic layers'}</span><h2>${esc(model.label)}</h2><p class="look-count">${model.count} cosmetic ${model.count===1?'variant':'variants'}</p>${babySprite({slug:document.getElementById('look-mon').value},[...selected,...season?[season]:[]])}<p class="small-note">Illustrative layered preview, using official artwork with styled variant effects.</p><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+  hydrateBreedingSprites(document.getElementById('look-result'));
  };
  document.querySelectorAll('[data-look],#look-season,#look-mon').forEach(e=>e.addEventListener('change',update));update();
 }
