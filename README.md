@@ -17,3 +17,11 @@ Live event settings, prices, shop stock, unlock eligibility and ownership stay a
 ## Checks and preview
 
 Run node tests/variants.cjs, node tests/features.cjs and node tests/forge.cjs from this directory. Run python3 -m http.server 8768 --bind 127.0.0.1, then visit http://127.0.0.1:8768/#/breeding .
+
+## Raid simulator (combat model 0.81.2)
+
+Open `#/raid-builder` for boss selection, four squad slots, legal moves, six IVs, nature, ability, Power, variants, compatible Mega activation and held items. A dedicated worker runs the extracted native solo raid engine. It reports damage distribution, reward threshold rates, contributions and a sample battle sequence. Drafts remain in browser storage; exported/shared builds contain only planner settings. No game account or player save is read.
+
+The Keldeo example matches a live preview exactly at 56,778 average and 49,593–65,015 middle-80% range using its original 60-trial stopping point. Standard UI runs use a fixed chosen count; differing counts need not reproduce that rounded preview. A second legal moveset also matches the native engine. See evidence/raid-0.81.2.json. The extracted modules retain native combat declarations and required rarity/form bootstraps, excluding app startup statements. The only adapter hook supplies user-defined genes for hypothetical individuals.
+
+Run `node tests/raid.mjs` and the existing feature/variant/forge tests from this directory. Serve through HTTP(S); module workers do not run from file://. Fusion and multiplayer helpers are explicitly outside this tool. Hypothetical variants, abilities and forms do not establish ownership or obtainability. Other reference catalogs have not been relabeled as 0.81.2.

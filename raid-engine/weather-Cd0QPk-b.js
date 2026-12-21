@@ -1,0 +1,10 @@
+var t=[{id:`town`,name:`Dewleaf Town`,blurb:`Tall grass, bugs and friendly first finds.`,ground:`ground`,props:[`tree`,`tuft`],sky:[`#9fe3ff`,`#d8f5c8`],aura:`#7fd36a`},{id:`beach`,name:`Sunny Shore`,blurb:`Palms, warm sand and Water types.`,ground:`beach_ground`,props:[`beach_palm`,`beach_rock`,`tuft`],sky:[`#6fd0ff`,`#fff1c4`],aura:`#4fc3ff`},{id:`ash`,name:`Ashen Peak`,blurb:`Volcanic ash, lava and Fire types.`,ground:`ash_ground`,props:[`ash_pine`,`ash_tuft`],sky:[`#ff9a6a`,`#5a3a3a`],aura:`#ff7a3c`},{id:`pyre`,name:`Misty Pyre`,blurb:`Graves, incense and things that go bump.`,ground:`pyre_ground`,props:[`pyre_tree`,`pyre_grave`,`pyre_tuft`],sky:[`#3a2a5a`,`#8a78b8`],aura:`#a98bff`},{id:`snow`,name:`Frostveil Peak`,blurb:`Deep snow, frozen ponds and Ice types.`,ground:`snow_ground`,props:[`snow_pine`,`snowman`,`snow_tuft`],sky:[`#bfe8ff`,`#f4fbff`],aura:`#bfe8ff`},{id:`sky`,name:`Skyhigh Cliffs`,blurb:`Blossom cliffs above the clouds, and Flying types.`,ground:`sky_ground`,props:[`sky_tree`,`sky_rock`,`sky_tuft`],sky:[`#8fd4ff`,`#ffe4f2`],aura:`#ff9ad8`},{id:`volt`,name:`Voltage Works`,blurb:`Pylons, scrap and crackling Electric and Steel types.`,ground:`volt_ground`,props:[`volt_pylon`,`volt_pine`,`volt_tuft`],sky:[`#3a4a6a`,`#9ab0d0`],aura:`#ffe45a`},{id:`spire`,name:`Dragonspire`,blurb:`The last climb: crimson peaks where Dragons nest.`,ground:`spire_ground`,props:[`spire_tree`,`spire_rock`,`spire_tuft`],sky:[`#2a1030`,`#d0584a`],aura:`#ff5a6a`}];
+var n=t.map(e=>e.id);
+var r=e=>t.find(t=>t.id===e)||t[0];
+var i=e=>r(e).name;
+var C=!1;
+var j=()=>$&&C;
+var $=!1;
+function ce(e){let t=2166136261;for(let n=0;n<e.length;n++)t^=e.charCodeAt(n),t=Math.imul(t,16777619);return(t>>>0)%1e5/1e5};
+function le(e,t=new Date){let n=ce(`${t.getFullYear()}-${t.getMonth()}-${t.getDate()}-${t.getHours()}-${e}`);return e===`beach`?n<.3?`rain`:null:e===`ash`?n<.3?`sun`:n<.45?`sand`:null:e===`pyre`?n<.4?`fog`:null:e===`snow`?n<.6?`snow`:n<.75?`fog`:null:e===`sky`?n<.2?`fog`:n<.35?`rain`:null:e===`volt`?n<.45?`rain`:n<.6?`sand`:null:e===`spire`?n<.35?`sun`:n<.6?`sand`:null:n<.15?`rain`:null};
+export {n as C,i as D,j as a,le as n};

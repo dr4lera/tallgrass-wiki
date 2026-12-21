@@ -1,0 +1,38 @@
+{
+  "combatVersion": "0.81.2",
+  "raidCombatVersion": 1,
+  "source": "Installed Tallgrass desktop client; fan-made offline combat adapter",
+  "inputs": {
+    "assets/net-Od_1Cm2B.js": "4a9ad4a58c6e51ea2600b5d41af39e096bfa06a0dc6d0db127960d72374dea6b",
+    "assets/battle-BWuvyzxV.js": "df0a03e54263401921c891e8c1a9466e7aa6e14da75c9b247541ab93121ed301",
+    "assets/game-CtmIcpGy.js": "51f0c63011ebcb8f3e6c708f633823eedcbf8360a24468914bc91e5bfe5641a6",
+    "creatures/index.json": "bb1a8392ef4ebb2cf8c6219fe3e6c94b6bb7b1d84e0d09d4a13682ad80a653be",
+    "creatures/battle.json": "a6aa7568ee82029366cf36ec0dce46ba2acecc776fc470117c7e2e8f5eeae016",
+    "creatures/tutor.json": "434fee992d30783d8fe0b02bb7cc961f4b04d28034a39596ff239a9190c40aa9",
+    "creatures/megas.json": "f9b8a0b930eb954c1aae05225a9bf39e47a46baff201d4fc2f78ded7e6cf2a6e",
+    "creatures/costumes.json": "50d83ff796460ba5c0f8b7205aa201652eb4ff98ff511e91b4c1ecabdd628bd6"
+  },
+  "calibration": {
+    "boss": "keldeo",
+    "seed": "g1020808",
+    "average": 56778,
+    "middle80": [
+      49593,
+      65015
+    ],
+    "trials": 60,
+    "changedMovesAverage": 52072,
+    "changedMovesMiddle80": [
+      47181,
+      56874
+    ],
+    "changedMovesTrials": 36
+  },
+  "scope": "Four-slot solo personal damage; native automatic moves, switching, stats, leader, synergies, shields and Big Attacks",
+  "limitations": [
+    "No live schedule or server settings fetch",
+    "No ownership or acquisition check",
+    "No fusion or multiplayer helper contribution UI",
+    "Other wiki catalogs retain their separately stated versions"
+  ]
+}
