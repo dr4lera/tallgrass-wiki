@@ -55,6 +55,19 @@
       "reached99000": 445
     },
     "finalOrdersCompared": 24,
-    "extraParity": "24 native-vs-extracted battles exactly matched, including owned Mega Mewtwo Y activation"
+    "extraParity": "24 native-vs-extracted battles exactly matched, including owned Mega Mewtwo Y activation",
+    "liveEquippedVerification": {
+      "date": "2026-12-21",
+      "status": "Exact four-member squad equipped through game UI; saved moves, all 16 pins, held items and Mega Y checked",
+      "settledPreview": {
+        "average": 98427,
+        "middle80": [
+          96012,
+          99000
+        ]
+      },
+      "tutorQuotePaid": 21000,
+      "completedRaidHit": false
+    }
   }
 }
