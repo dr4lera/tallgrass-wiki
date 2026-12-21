@@ -11,7 +11,7 @@ function breedingPenVariantModel(pen){
  return {ok:true,state:{familyStates},requirements};
 }
 function combinedPenVariantChance(probabilities,counts){
- let logFailure=0;for(let i=0;i<probabilities.length;i++){const n=Math.max(0,Math.floor(counts[i]||0)),p=clampProbability(probabilities[i]);if(!n||!p)continue;if(p===1)return 1;logFailure+=n*Math.log1p(-p);}return Math.max(0,-Math.expm1(logFailure));
+ let logFailure=0,trials=0,lastProbability=0;for(let i=0;i<probabilities.length;i++){const n=Math.max(0,Math.floor(counts[i]||0)),p=clampProbability(probabilities[i]);if(!n||!p)continue;if(p===1)return 1;trials+=n;lastProbability=p;logFailure+=n*Math.log1p(-p);}return trials===1?lastProbability:Math.max(0,-Math.expm1(logFailure));
 }
 function breedingPercentOnly(p){if(!p)return '0%';if(p>=1)return '100%';const n=p*100;return (n<.000001?n.toExponential(2):Number(n.toPrecision(4)).toLocaleString('en-US',{maximumFractionDigits:10}))+'%';}
 function renderAllBreedingPens(){

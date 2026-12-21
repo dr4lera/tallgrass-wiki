@@ -22,3 +22,5 @@ ctx.saved={eggs:1,fields:{'breed-mon-0':'Torchic','breed-mon-1':'Torchic','breed
 const model=run('breedingPenVariantModel(saved)');assert(model.ok);assert(model.state.familyStates[0].p.glitched>0);assert(model.state.familyStates[0].p.mirage>0);assert.equal(model.state.familyStates[0].p.spectral,0);ctx.saved.families.torchic=false;assert.equal(run('breedingPenVariantModel(saved).state.familyStates[0].p.glitched'),0);ctx.saved.fields['breed-mon-1']='Mewtwo';assert.equal(run('breedingPenVariantModel(saved).ok'),false);console.log('PASS combined multi-pen independent probabilities, egg exclusions, tiny chances, per-pen parent models and family unlocks.');
 
 assert(!fs.readFileSync("breeding-all-pens.js","utf8").includes("data-pen-eggs"));
+
+assert.equal(run('combinedPenVariantChance([1/64],[1])'),1/64);
