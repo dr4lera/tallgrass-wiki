@@ -44,13 +44,13 @@ function setupBreedingPens(){
  if(notice)$('#breed-pen-status').textContent=notice;
 }
 function breedingSheetLayout(count,headerHeight=490){
- let best;for(let cols=3;cols<=8;cols++){const rows=Math.max(1,Math.ceil(count/cols)),width=60+cols*350,height=headerHeight+rows*240+44,score=Math.abs(Math.log(height/width));if(!best||score<best.score)best={cols,rows,width,height,score};}return best;
+ let best;for(let cols=3;cols<=12;cols++){const rows=Math.max(1,Math.ceil(count/cols)),width=60+cols*350,height=headerHeight+rows*240+44,score=Math.abs(Math.log(height/width));if(!best||score<best.score)best={cols,rows,width,height,score};}return best;
 }
 function breedingWrappedLines(ctx,text,maxWidth){
  const lines=[];let line='';for(const word of String(text).trim().split(/\s+/)){const next=line?line+' '+word:word;if(ctx.measureText(next).width<=maxWidth){line=next;continue;}if(line)lines.push(line);line='';for(const char of word){if(line&&ctx.measureText(line+char).width>maxWidth){lines.push(line);line='';}line+=char;}}if(line)lines.push(line);return lines;
 }
 async function breedingOutcomeSheet(b,st,penIndex){
- const defs=breedingPreviewDefinitions().filter(d=>babyLookChance(b,d,st)>0),required=['perfect','alpha'].filter(t=>valueOf('#require-'+t)==='yes'),p=mon(b.costume)||mon(b.slug),parents=[readBreedingParent(0),readBreedingParent(1)],canvas=document.createElement('canvas');
+ const defs=breedingPreviewDefinitions().filter(d=>babyLookChance(b,d,st)>0),required=['perfect'].filter(t=>valueOf('#require-'+t)==='yes'),p=mon(b.costume)||mon(b.slug),parents=[readBreedingParent(0),readBreedingParent(1)],canvas=document.createElement('canvas');
  const layout=breedingSheetLayout(defs.length),ctx=canvas.getContext('2d'),traits=p=>PARENT_TRAITS.filter(t=>p[t]).map(t=>nice(t)+(p.forged?.[t]?' (forged)':'')).join(', ')||'Normal';
  const header=[
   ['TALLGRASS · FAN WIKI / DAY CARE PLANNER','bold 16px system-ui','#b4d994',28],
@@ -72,10 +72,10 @@ async function breedingOutcomeSheet(b,st,penIndex){
  const srcs=await Promise.all(defs.map(d=>breedingLookRaster(p,d.requires)));
  for(let i=0;i<defs.length;i++){
   const d=defs[i],chance=babyLookChance(b,d,st),x=30+i%layout.cols*350,y=gridTop+Math.floor(i/layout.cols)*240;ctx.fillStyle='#1b2e23';ctx.fillRect(x,y,334,226);ctx.strokeStyle=d.requires.includes('mirage')?'#568d84':d.requires.includes('shiny')?'#9e9655':'#38513f';ctx.strokeRect(x+.5,y+.5,333,225);
-  ctx.imageSmoothingEnabled=false;ctx.save();if(d.requires.includes('umbral'))ctx.filter='grayscale(1) brightness(.65) sepia(.8) hue-rotate(220deg) saturate(3)';else if(d.requires.includes('prismana'))ctx.filter='grayscale(1) sepia(.5) saturate(4)';ctx.drawImage(srcs[i],x+123,y+8,88,88);ctx.restore();
-  if(d.requires.includes('shiny')){ctx.fillStyle='#e2c56d';ctx.font='bold 18px system-ui';ctx.fillText('✦',x+110,y+30);}if(d.requires.includes('glitched')){ctx.fillStyle='#8cecbb';ctx.font='11px system-ui';ctx.fillText('GLITCHED',x+12,y+23);}
+  ctx.imageSmoothingEnabled=false;if(d.requires.includes('alpha')){ctx.save();ctx.strokeStyle='#d18a78';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x+167,y+87,35,8,0,0,Math.PI*2);ctx.stroke();ctx.restore();}ctx.save();if(d.requires.includes('umbral'))ctx.filter='grayscale(1) brightness(.65) sepia(.8) hue-rotate(220deg) saturate(3)';else if(d.requires.includes('prismana'))ctx.filter='grayscale(1) sepia(.5) saturate(4)';ctx.drawImage(srcs[i],x+123,y+8,88,88);ctx.restore();
+  if(d.requires.includes('shiny')){ctx.fillStyle='#e2c56d';ctx.font='bold 18px system-ui';ctx.fillText('✦',x+110,y+30);}if(d.requires.includes('alpha')){ctx.fillStyle='#e4ab97';ctx.font='bold 11px system-ui';ctx.fillText('α ALPHA',x+12,y+40);}if(d.requires.includes('glitched')){ctx.fillStyle='#8cecbb';ctx.font='11px system-ui';ctx.fillText('GLITCHED',x+12,y+23);}
   ctx.textAlign='center';ctx.fillStyle='#f1f3e9';ctx.font='bold 14px system-ui';const title=breedingWrappedLines(ctx,d.label.replace(/ \+ /g,' · '),306);title.forEach((line,j)=>ctx.fillText(line,x+167,y+112+j*17));
-  ctx.fillStyle='#c3d8a7';ctx.font='12px system-ui';ctx.fillText([...required.map(nice),b.costume?'Costume':''].filter(Boolean).join(' · '),x+167,y+153);
+  ctx.fillStyle='#c3d8a7';ctx.font='12px system-ui';ctx.fillText([...required.map(nice),...d.requires.includes('alpha')?['α Alpha']:[],b.costume?'Costume':''].filter(Boolean).join(' · '),x+167,y+153);
   ctx.fillStyle='#f1f3e9';ctx.font='bold 20px system-ui';ctx.fillText((chance*100<.000001?(chance*100).toExponential(2):Number((chance*100).toPrecision(4)))+'%',x+167,y+180);
   ctx.fillStyle='#b5c2b7';ctx.font='12px system-ui';ctx.fillText(`≈ 1 in ${breedingCompact(1/chance)}`,x+167,y+199);ctx.fillText(`90%: ≈ ${breedingCompact(Math.ceil(Math.log(.1)/Math.log1p(-chance)))} eggs`,x+167,y+216);ctx.textAlign='left';
  }

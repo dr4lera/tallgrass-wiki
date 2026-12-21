@@ -14,7 +14,7 @@ The main export is a single PNG with an adaptive grid and wrapped labels, showin
 
 Packaged 0.80.18 assets supply Pokémon/form and costume data, moves with stable wiki IDs, abilities, learnsets, held items, Style metadata, achievements, line titles and bounty templates. Official releases from 0.80.7–0.80.18 support the guide refresh. See evidence/catalog-0.80.18.json for counts and coverage.
 
-Breeding, odds, Safari and the team builder include Mirage and Glitched. The breeding tool handles natural/forged parent bonuses, different origins, a single seasonal slot, eligible family unlocks, 50%/100% event costume inheritance and up to 96 layered cosmetic previews per outcome, with zero-chance looks hidden. Different baby families can have different Glitched eligibility.
+Breeding, odds, Safari and the team builder include Mirage and Glitched. The breeding tool handles natural/forged parent bonuses, different origins, a single seasonal slot, eligible family unlocks, 50%/100% event costume inheritance and up to 192 layered look/Alpha previews per outcome, with zero-chance looks hidden. Different baby families can have different Glitched eligibility.
 
 The team builder supports level, effective IVs, Power, battle nature, variants and static held-item stat boosts, plus signature and fallback type Leaders. It is a planner, not a calibrated raid damage simulator. Individual stats exclude ability, team, stage and field effects.
 
@@ -35,3 +35,5 @@ The baseline regression fixture matches a live preview exactly at 56,778 average
 Run `node tests/raid.mjs` and the existing feature/variant/forge tests from this directory. Serve through HTTP(S); module workers do not run from file://. Fusion and multiplayer helpers are explicitly outside this tool. Hypothetical variants, abilities and forms do not establish ownership or obtainability. Reference catalog coverage is recorded separately in data.json.
 
 The recommended Keldeo squad was subsequently equipped through the game UI. All sixteen moves were pinned, the exact held items and Mega Y saved, and the settled in-game preview matched 98,427 (96,012–99,000). The builder includes this setup note; this confirms a preview rather than a completed raid attack.
+
+Alpha inheritance appears automatically as separate Alpha/non-Alpha offspring outcomes and exact-combination percentages in All pens; no Alpha-required filter is needed to see them. One natural Alpha parent gives 1/64, two give 2/64; the outcome grid partitions this chance instead of counting Alpha inside the plain card.
