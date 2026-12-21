@@ -15,7 +15,7 @@
   ],
   "optimizedVsExhaustiveCases": 768,
   "previews": "Only nonzero exact combinations; up to 96 looks per baby family. Seasonal palettes use client constants; other layered effects remain illustrative.",
-  "sharing": "8 pens maximum; sanitized versioned URL state; local persistence; PNG of only nonzero outcomes per selected pen; no personalized social link embed backend",
+  "sharing": "5 pens maximum; sanitized versioned URL state; local persistence; PNG of only nonzero outcomes per selected pen; no personalized social link embed backend",
   "boundaries": [
     "Live multipliers and server eligibility supplied by user",
     "Unlock delay must have elapsed",

@@ -6,7 +6,7 @@ Published at https://dr4lera.github.io/tallgrass-wiki/ . Static HTML, CSS and Ja
 
 The official release feed was checked on December 21, 2026; latest: 0.81.2. Catalogs were refreshed from that installed client. Shared configuration, encounters, ranks, items, upgrades, Safari and cosmetics match the earlier extraction. New guides cover Professor duplicate handling, Stack all and Hard Mode changes. Achievement/bounty tables retain their own verification dates. See evidence/catalog-0.81.2.json and evidence/breeding-0.81.2.json.
 
-Breeding supports up to eight independently saved pens and one link for the complete setup. The All pens odds section contains variant percentages only, with per-egg columns and the automatic combined chance of at least one matching hatch from one egg per compatible pen. It evaluates each saved pen independently, including its filters and family eligibility. No egg-count inputs are needed.
+Breeding supports up to five independently saved pens and one link for the complete setup. The All pens odds section contains variant percentages only, with per-egg columns and the automatic combined chance of at least one matching hatch from one egg per compatible pen. It evaluates each saved pen independently, including its filters and family eligibility. No egg-count inputs are needed.
 
 The main export is a single PNG with an adaptive grid and wrapped labels, showing only possible outcomes for the selected pen, including its baby families, parents, trait filters and per-egg odds. Personalized social link embeds require a server; GitHub Pages only hosts the editable client, so the PNG can be copied/downloaded and attached separately.
 
