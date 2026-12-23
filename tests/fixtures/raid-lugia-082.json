@@ -1,0 +1,127 @@
+{
+  "boss": "lugia",
+  "bossLevel": 100,
+  "mult": 1.15,
+  "cap": 99000,
+  "trials": 204,
+  "seed": "q2083243",
+  "slots": [
+    {
+      "slug": "shaymin_sky",
+      "level": 100,
+      "moves": [
+        352,
+        224,
+        169,
+        413
+      ],
+      "held": "metronome",
+      "ivs": [
+        1,
+        29,
+        12,
+        3,
+        10,
+        17
+      ],
+      "nature": 5,
+      "ability": 0,
+      "power": 10,
+      "perfect": false,
+      "shiny": false,
+      "umbral": false,
+      "prismana": false,
+      "alpha": false,
+      "glitched": false,
+      "gilded": true
+    },
+    {
+      "slug": "delphox",
+      "level": 100,
+      "moves": [
+        555,
+        277,
+        136,
+        144
+      ],
+      "held": "scope_lens",
+      "ivs": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "nature": 15,
+      "ability": 0,
+      "power": 10,
+      "perfect": true,
+      "shiny": false,
+      "umbral": false,
+      "prismana": true,
+      "alpha": false,
+      "glitched": false,
+      "gilded": false,
+      "mega": "delphoxite"
+    },
+    {
+      "slug": "flapple",
+      "level": 100,
+      "moves": [
+        302,
+        224,
+        169,
+        4
+      ],
+      "held": "binding_band",
+      "ivs": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "nature": 9,
+      "ability": 2,
+      "power": 6,
+      "perfect": true,
+      "shiny": false,
+      "umbral": false,
+      "prismana": false,
+      "alpha": true,
+      "glitched": false,
+      "gilded": false
+    },
+    {
+      "slug": "giratina",
+      "level": 100,
+      "moves": [
+        357,
+        101,
+        118,
+        24
+      ],
+      "held": "light_clay",
+      "ivs": [
+        4,
+        9,
+        16,
+        12,
+        10,
+        11
+      ],
+      "nature": 2,
+      "ability": 0,
+      "power": 4,
+      "perfect": false,
+      "shiny": false,
+      "umbral": false,
+      "prismana": true,
+      "alpha": false,
+      "glitched": false,
+      "gilded": false
+    }
+  ]
+}

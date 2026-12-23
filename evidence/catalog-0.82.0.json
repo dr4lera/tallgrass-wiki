@@ -1,0 +1,69 @@
+{
+  "version": "0.82.0",
+  "checkedOn": "2026-12-23",
+  "source": "Installed client and official v0.82.0 release notes",
+  "releaseUrl": "https://github.com/SoulStackStudio/tallgrass/releases/tag/v0.82.0",
+  "byteComparison": [
+    {
+      "file": "tutor.json",
+      "same": true,
+      "oldSha256": "434fee992d30783d8fe0b02bb7cc961f4b04d28034a39596ff239a9190c40aa9",
+      "newSha256": "434fee992d30783d8fe0b02bb7cc961f4b04d28034a39596ff239a9190c40aa9"
+    },
+    {
+      "file": "battle.json",
+      "same": true,
+      "oldSha256": "a6aa7568ee82029366cf36ec0dce46ba2acecc776fc470117c7e2e8f5eeae016",
+      "newSha256": "a6aa7568ee82029366cf36ec0dce46ba2acecc776fc470117c7e2e8f5eeae016"
+    },
+    {
+      "file": "megas.json",
+      "same": true,
+      "oldSha256": "f9b8a0b930eb954c1aae05225a9bf39e47a46baff201d4fc2f78ded7e6cf2a6e",
+      "newSha256": "f9b8a0b930eb954c1aae05225a9bf39e47a46baff201d4fc2f78ded7e6cf2a6e"
+    },
+    {
+      "file": "costumes.json",
+      "same": true,
+      "oldSha256": "50d83ff796460ba5c0f8b7205aa201652eb4ff98ff511e91b4c1ecabdd628bd6",
+      "newSha256": "50d83ff796460ba5c0f8b7205aa201652eb4ff98ff511e91b4c1ecabdd628bd6"
+    },
+    {
+      "file": "index.json",
+      "same": true,
+      "oldSha256": "bb1a8392ef4ebb2cf8c6219fe3e6c94b6bb7b1d84e0d09d4a13682ad80a653be",
+      "newSha256": "bb1a8392ef4ebb2cf8c6219fe3e6c94b6bb7b1d84e0d09d4a13682ad80a653be"
+    }
+  ],
+  "constantComparison": {
+    "previous": "0.81.2",
+    "current": "0.82.0",
+    "changedFields": [
+      "version",
+      "seasons"
+    ],
+    "unchangedFields": [
+      "species",
+      "config",
+      "roles",
+      "heldItems",
+      "items",
+      "ranks",
+      "safari",
+      "encounters",
+      "upgrades",
+      "typeLeaders",
+      "dexSpecies",
+      "mythicals",
+      "cosmetics",
+      "fullArtCostumes"
+    ]
+  },
+  "remainingSeparatelyDated": {
+    "achievements": "0.80.18",
+    "titles": "0.81.2",
+    "bounties": "0.80.18"
+  },
+  "readPrivateSave": false,
+  "futureMetadata": "Midnight starts in 2099; not advertised as currently obtainable."
+}

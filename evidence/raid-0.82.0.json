@@ -1,0 +1,53 @@
+{
+  "combatVersion": "0.82.0",
+  "raidCombatVersion": 1,
+  "source": "Fresh dependency-only extraction of installed 0.82.0 client",
+  "parity": [
+    {
+      "boss": "lugia",
+      "key": "q2083243",
+      "trials": 204,
+      "avg": 7642,
+      "lo": 5478,
+      "hi": 9698,
+      "parity": "Native baseline matches live Raid Day window; all per-trial points match extracted model"
+    },
+    {
+      "boss": "marshadow",
+      "trials": 36,
+      "avg": 97597,
+      "lo": 94039,
+      "hi": 99000,
+      "parity": "all point samples exact"
+    },
+    {
+      "boss": "lugia",
+      "key": "q2083243",
+      "trials": 36,
+      "avg": 65469,
+      "lo": 63728,
+      "hi": 67479,
+      "parity": "Optimized proposed Power10 build; wiki estimate matches native model",
+      "equippedVerified": false
+    }
+  ],
+  "limits": [
+    "No account, network, live schedule, save writes or ownership checks",
+    "Lugia Raid Day baseline is live-calibrated; proposed optimized Lugia and Marshadow builds are not claimed equipped",
+    "Inherited separately dated wiki calculator proofs retain original labels"
+  ],
+  "offlineBoundary": [
+    "Raid wrapper requires explicit boss, level, squad and seed",
+    "Game context is an empty read-only facade, so no live account or save is loaded",
+    "Only local bundled combat JSON fetches are permitted",
+    "No save/store/account I/O dependency code is published"
+  ],
+  "moduleSha256": {
+    "net-DGam6xEW.js": "b0571c77c5017bc29467ada22e952c8c5c407434f73c5b343a3dd483b2361ec5",
+    "game-C9RRuqGD.js": "b22156f4bdae7d05f1c01caa4a6599ce2f26a05e6e3c92da3201a8ca09d53278",
+    "battle-B6npWs1C.js": "80215c6314a3a100420e2d610949dca8961f68923dc7a686acf353198a90f778",
+    "phone-NYLVc3f4.js": "65f9057adc6483a1b9e30d17dc0e2e9ace07216d20957b8e7d4156ada4ca0c91",
+    "weather-BVgxUiWQ.js": "9e2a3ab2d6289f4146e630493f6dc85dcb0196c4fb6b55aa57070f0864927c5c"
+  },
+  "correctedWindow": "The live Lugia Raid Day key is q2083243, not the legacy e1005202 key. The legacy key was an initial near-match and is not used by the live calibration fixture."
+}
