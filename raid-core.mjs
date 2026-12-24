@@ -6,7 +6,7 @@ export async function initRaidEngine(){
  globalThis.window??={addEventListener(){},dispatchEvent(){},location:{hostname:'localhost',protocol:'file:'}};
  globalThis.localStorage??={getItem:()=>null,setItem(){},removeItem(){}};
  globalThis.fetch=async input=>{const rel=String(input);if(!/^\.\/creatures\/(index|battle|tutor|megas|costumes)\.json$/.test(rel))throw Error('Only bundled combat data can be loaded.');return nativeFetch(new URL(rel,root));};
- const [net,battle,game]=await Promise.all([import('./raid-engine/net-DGam6xEW.js'),import('./raid-engine/battle-B6npWs1C.js'),import('./raid-engine/game-C9RRuqGD.js')]);
+ const [net,battle,game]=await Promise.all([import('./raid-engine/net-CfMA254I.js'),import('./raid-engine/battle-_jz4wkxV.js'),import('./raid-engine/game-F0lch5h6.js')]);
  await Promise.all([battle.en(),battle.Q(),battle.$()]);net.xo.on=true;battle.d.on=true;battle.c.v=1;
  const [catalog,db,tutor]=await Promise.all(['./raid-catalog.json','./raid-engine/creatures/battle.json','./raid-engine/creatures/tutor.json'].map(async p=>{const r=await nativeFetch(new URL(p,import.meta.url));if(!r.ok)throw Error('Combat data could not be loaded. Reload and try again.');return r.json();}));
  engine={net,battle,game,catalog,db,tutor,species:new Map(catalog.species.map(p=>[p.slug,p]))};return engine;
@@ -28,7 +28,8 @@ export function prepareRaid(config,e){
   const held=String(s.held||'');if(held&&!e.catalog.items.some(x=>x.id===held))throw Error(`Slot ${i+1}: unknown held item.`);
   const mega=String(s.mega||'');if(mega&&!Object.values(e.catalog.megas.forms).some(x=>x.base===s.slug&&x.stone===mega))throw Error(`Slot ${i+1}: incompatible form item.`);
   const costume=String(s.costume||'');if(costume&&e.catalog.costumes[costume]?.base!==s.slug)throw Error(`Slot ${i+1}: incompatible costume.`);
-  return {id,slug:s.slug,level,moves:s.moves.map(Number),shiny:s.shiny===true,umbral:s.umbral===true,prismana:s.prismana===true,alpha:s.alpha===true,glitched:s.glitched===true,gilded:s.gilded===true,...['spectral','mirage'].includes(s.season)?{season:s.season}:{},pw:bounded(s.power,0,10,0),mint:genes.nature,held,...mega?{mega}:{},...costume?{costume}:{}};
+  if(s.season==='midnight'&&(s.gilded||s.glitched))throw Error(`Slot ${i+1}: Midnight cannot combine with Gilded or Glitched.`);
+  return {id,slug:s.slug,level,moves:s.moves.map(Number),shiny:s.shiny===true,umbral:s.umbral===true,prismana:s.prismana===true,alpha:s.alpha===true,glitched:s.glitched===true,gilded:s.gilded===true,...['spectral','mirage','midnight'].includes(s.season)?{season:s.season}:{},pw:bounded(s.power,0,10,0),mint:genes.nature,held,...mega?{mega}:{},...costume?{costume}:{}};
  });
  return {team:e.net.So(team.map(e.net.Co)),boss,level:bounded(config.bossLevel,1,100,100),mult:Math.max(.1,Math.min(5,Number(config.mult)||1.15)),cap:bounded(config.cap,1,99000,99000),trials:bounded(config.trials,36,512,120),key:String(config.seed||'wiki-raid').slice(0,80)};
 }
@@ -42,6 +43,6 @@ export async function simulateRaid(config,progress=()=>{}){
   if((i+1)%12===0){progress({done:i+1,total:c.trials});await new Promise(r=>setTimeout(r,0));}
  }
  const sorted=[...points].sort((a,b)=>a-b),avg=points.reduce((a,b)=>a+b)/points.length,variance=points.reduce((a,b)=>a+(b-avg)**2,0)/Math.max(1,points.length-1);
- const result={version:'0.82.0',cap:c.cap,avg:Math.round(avg),lo:sorted[Math.floor(sorted.length*.1)],hi:sorted[Math.min(sorted.length-1,Math.floor(sorted.length*.9))],min:sorted[0],max:sorted.at(-1),standardError:Math.round(Math.sqrt(variance/points.length)),trials:points.length,thresholds:[10000,20000,35000,50000,60000,99000].map(target=>({target,hits:points.filter(p=>p>=target).length,rate:points.filter(p=>p>=target).length/points.length})),points,trace,team:c.team.map(p=>({slug:p.slug,id:p.id,role:e.game.ts(p.slug),stats:e.game.es(p.slug,p.level,p,p.moves).stats,ability:e.battle.nt(p),...Object.fromEntries(Object.entries(contributions[p.id]).map(([k,v])=>[k,Math.round(v/points.length*10)/10]))})),leader:e.game.Po(c.team).lead?.name||'None',synergies:e.game.Po(c.team).on};
+ const result={version:'0.82.1',cap:c.cap,avg:Math.round(avg),lo:sorted[Math.floor(sorted.length*.1)],hi:sorted[Math.min(sorted.length-1,Math.floor(sorted.length*.9))],min:sorted[0],max:sorted.at(-1),standardError:Math.round(Math.sqrt(variance/points.length)),trials:points.length,thresholds:[10000,20000,35000,50000,60000,99000].map(target=>({target,hits:points.filter(p=>p>=target).length,rate:points.filter(p=>p>=target).length/points.length})),points,trace,team:c.team.map(p=>({slug:p.slug,id:p.id,role:e.game.ts(p.slug),stats:e.game.es(p.slug,p.level,p,p.moves).stats,ability:e.battle.nt(p),...Object.fromEntries(Object.entries(contributions[p.id]).map(([k,v])=>[k,Math.round(v/points.length*10)/10]))})),leader:e.game.Po(c.team).lead?.name||'None',synergies:e.game.Po(c.team).on};
  globalThis.__tgPlannerGenes=Object.create(null);return result;
 }

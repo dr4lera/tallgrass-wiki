@@ -61,3 +61,10 @@
 .breeding-export-preview{max-height:65vh;object-fit:contain;object-position:center;background:#101e18}.breeding-share-dialog{scrollbar-gutter:stable}
 .all-pens-counts{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0}.all-pens-counts label{display:grid;gap:7px;font-size:12px;color:var(--muted)}.all-pens-counts input{width:125px}.all-pens-table{overflow-x:auto;max-width:100%;margin:18px 0}.all-pens-table table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}.all-pens-table th,.all-pens-table td{padding:12px;text-align:right;border-bottom:1px solid var(--line)}.all-pens-table th:first-child{text-align:left}.all-pens-table th small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:5px}.all-pens-table td:last-child{background:var(--soft)}#breeding-all-pens summary{cursor:pointer;font-weight:650;padding:12px 0}
 .baby-alpha:after{content:'';position:absolute;bottom:9%;left:20%;right:20%;height:13%;border:2px solid #b97767;border-radius:50%;box-shadow:0 0 9px #b9776740;pointer-events:none;z-index:0}.baby-alpha-mark{position:absolute;left:5%;top:4%;font-weight:800;font-size:18px;color:#dba58d;z-index:5}.baby-look.look-alpha{border-color:#ad766455}
+
+/* Midnight keeps its night body when Void/Prismatic adds crystal facets. */
+.baby-midnight{filter:drop-shadow(0 0 7px #aecfff77)}
+.baby-midnight img,.baby-midnight.baby-umbral img,.baby-midnight.baby-prismana img{filter:none;opacity:1;animation:none}
+.baby-midnight::after{content:"✦ · ✧";position:absolute;inset:10% 8% auto;color:#e8f2ff;font-size:12px;letter-spacing:7px;pointer-events:none;z-index:3;text-shadow:0 0 4px #98c7ff}
+.baby-look.look-midnight{border-color:#7497d1;background:linear-gradient(160deg,#111c30,#172334)}
+.trait-midnight{border-color:#7497d1;color:#d6e4ff}

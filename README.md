@@ -2,9 +2,9 @@
 
 Published at https://dr4lera.github.io/tallgrass-wiki/ . Static HTML, CSS and JavaScript; no account connection or game writes.
 
-## Refresh through 0.82.0
+## Refresh through 0.82.1
 
-Official 0.82.0 release notes were checked on December 23, 2026. The Christmas event now lasts through December 31 (UTC); the update also fixes Glitched Nincada → Shedinja inheritance, Genesect Drive displays, and the cleanup Snowflake tooltip. Combat is freshly extracted from the installed 0.82.0 client. All five creature data files are byte-identical to the 0.81.2 assets, and the extracted gameplay constants and Style catalogs are unchanged except future-dated Midnight metadata. That placeholder is not enabled as an obtainable breeding variant. Achievement, bounty, breeding-formula and other separately dated references retain their original verification labels. See evidence/catalog-0.82.0.json and evidence/raid-0.82.0.json.
+Official 0.82.0 release notes were checked on December 23, 2026. The Christmas event now lasts through December 31 (UTC); the update also fixes Glitched Nincada → Shedinja inheritance, Genesect Drive displays, and the cleanup Snowflake tooltip. Combat is freshly extracted from the installed 0.82.0 client. All five creature data files are byte-identical to the 0.81.2 assets, and the extracted gameplay constants and Style catalogs are unchanged except future-dated Midnight metadata. The 0.82.1 tools expose Midnight with explicit live-event eligibility, model its exclusion with Gilded/Glitched, and render Midnight breeding previews. Its fallback event date is not a live release announcement. Achievement, bounty, breeding-formula and other separately dated references retain their original verification labels. See evidence/catalog-0.82.0.json and evidence/raid-0.82.0.json.
 
 Breeding supports up to five independently saved pens and one link for the complete setup. The All pens odds section contains variant percentages only, with per-egg columns and the automatic combined chance of at least one matching hatch from one egg per compatible pen. It evaluates each saved pen independently, including its filters and family eligibility. No egg-count inputs are needed.
 
@@ -26,7 +26,7 @@ Live event settings, prices, shop stock, unlock eligibility and ownership stay a
 
 Run node tests/breeding-pens.cjs, node tests/variants.cjs, node tests/features.cjs and node tests/forge.cjs from this directory. Run python3 -m http.server 8768 --bind 127.0.0.1, then visit http://127.0.0.1:8768/#/breeding .
 
-## Raid simulator (combat model 0.82.0)
+## Raid simulator (combat model 0.82.1)
 
 Open `#/raid-builder` for boss selection, four squad slots, legal moves, six IVs, nature, ability, Power, variants, compatible Mega activation and held items. A dedicated worker runs the extracted native solo raid engine. It reports damage distribution, reward threshold rates, contributions and a sample battle sequence. Drafts remain in browser storage; exported/shared builds contain only planner settings. No game account or player save is read.
 
@@ -37,3 +37,5 @@ Run `node tests/raid.mjs` and the existing feature/variant/forge tests from this
 The recommended Keldeo squad was subsequently equipped through the game UI. All sixteen moves were pinned, the exact held items and Mega Y saved, and the settled in-game preview matched 98,427 (96,012–99,000). The builder includes this setup note; this confirms a preview rather than a completed raid attack.
 
 Alpha inheritance appears automatically as separate Alpha/non-Alpha offspring outcomes and exact-combination percentages in All pens; no Alpha-required filter is needed to see them. One natural Alpha parent gives 1/64, two give 2/64; the outcome grid partitions this chance instead of counting Alpha inside the plain card.
+
+0.82.1 refresh: all creature assets were checked against the installed client; solo combat re-extracted and calibrated fixtures retained. The seasonal ratio conversion is x/8, correcting Spectral and Safari Mirage default odds alongside Midnight. Existing compact v2 pen links retain their positional field schema; new Midnight fields append to it. Run `node tests/midnight.cjs` for the native-formula fixtures and compatibility regressions.

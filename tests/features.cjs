@@ -1,9 +1,9 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.join(__dirname,'..'),base=JSON.parse(fs.readFileSync(path.join(root,'data.json'))),update=JSON.parse(fs.readFileSync(path.join(root,'updates.json')));
 const merged=new Map(base.guides.map(g=>[g.id,g]));for(const g of update.guides)merged.set(g.id,g);
-assert.equal(update.version,'0.82.0');assert(update.guides.length>=48);
+assert.equal(update.version,'0.82.1');assert(update.guides.length>=48);
 for(const g of merged.values())for(const id of g.related||[])assert(merged.has(id),`${g.id} -> missing ${id}`);
-for(const g of update.guides){assert(g.sections.length>0);assert(g.sources.length>0);assert(['0.80.6','0.80.18','0.81.2','0.82.0'].includes(g.verifiedVersion));for(const s of g.sources)assert(/^https:\/\//.test(s.url));}
+for(const g of update.guides){assert(g.sections.length>0);assert(g.sources.length>0);assert(['0.80.6','0.80.18','0.81.2','0.82.0','0.82.1'].includes(g.verifiedVersion));for(const s of g.sources)assert(/^https:\/\//.test(s.url));}
 const context=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(root,'looks.js'),'utf8'),context);
 assert.equal(vm.runInContext("describeRareLooks(['shiny','umbral','prismana'],'').count",context),3);
 assert.equal(vm.runInContext("describeRareLooks(['shiny','umbral','prismana','gilded','glitched'],'mirage').count",context),6);

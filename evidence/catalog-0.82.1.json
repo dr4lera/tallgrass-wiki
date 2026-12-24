@@ -1,0 +1,45 @@
+{
+  "version": "0.82.1",
+  "verifiedOn": "2026-12-24",
+  "source": "Official installed client",
+  "creatureAssets": [
+    "index",
+    "battle",
+    "tutor",
+    "megas",
+    "costumes"
+  ],
+  "creatureAssetsByteIdenticalTo": "0.82.0",
+  "unchangedClientConstants": [
+    "config",
+    "roles",
+    "heldItems",
+    "items",
+    "ranks",
+    "safari",
+    "encounters",
+    "upgrades",
+    "typeLeaders",
+    "cosmetics"
+  ],
+  "nativeBreedingFixtureCases": 54,
+  "seasonalRatio": "x / 8; x=10 means 1.25 divisor",
+  "midnightExclusions": [
+    "spectral",
+    "mirage",
+    "gilded",
+    "glitched"
+  ],
+  "midnightReleaseState": "Live server can override future-dated fallback; no universal activation claim",
+  "browserChecks": [
+    "Midnight parent control",
+    "active-eligibility toggle",
+    "16 valid Midnight/Alpha stack outcomes",
+    "all-pens table",
+    "1947x1918 PNG export",
+    "Safari Midnight toggle",
+    "120-trial raid simulation, no console errors"
+  ],
+  "readPrivateSave": false,
+  "liveGameWrites": false
+}
