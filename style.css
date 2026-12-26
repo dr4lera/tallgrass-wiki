@@ -68,3 +68,15 @@
 .baby-midnight::after{content:"✦ · ✧";position:absolute;inset:10% 8% auto;color:#e8f2ff;font-size:12px;letter-spacing:7px;pointer-events:none;z-index:3;text-shadow:0 0 4px #98c7ff}
 .baby-look.look-midnight{border-color:#7497d1;background:linear-gradient(160deg,#111c30,#172334)}
 .trait-midnight{border-color:#7497d1;color:#d6e4ff}
+
+/* Desktop downloads */
+.companion-download{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,28%);gap:30px;align-items:center;padding:24px 26px;margin:24px 0;background:var(--soft);border-radius:10px}
+.companion-download h2{margin:0 0 8px;font-size:clamp(20px,2.3vw,26px);line-height:1.2;letter-spacing:-.5px}
+.companion-download p{font-size:14px;line-height:1.55;max-width:62ch;margin:0 0 10px}
+.companion-download .text-link{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.companion-links{display:flex;flex-wrap:wrap;gap:8px}
+.companion-links .btn{flex:1 1 210px;justify-content:space-between;gap:8px;min-height:44px;font-size:13px}
+.companion-links .btn small{font-size:11px}
+.companion-download .companion-version{font-size:12px;margin:9px 0 0;text-align:center;color:var(--muted)}
+.article-layout .companion-links{margin:0 0 20px}
+@media(max-width:740px){.companion-download{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px}}
