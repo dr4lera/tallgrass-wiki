@@ -76,7 +76,7 @@ const companionGuide={
   ]}
  ],
  related:['raids','pokeradar','pc-stacks'],
- sources:[{title:'Companion 0.1.0 release notes and files',url:companionRelease+'/tag/'+companionTag}]
+ sources:[{title:'Download the plain-text setup guide',url:companionRelease+'/download/'+companionTag+'/Getting-Started.txt'},{title:'Companion 0.1.0 release notes and files',url:companionRelease+'/tag/'+companionTag}]
 };
 function home(){
  const featured=['glitched','mirage','full-art-cards','live-3v3','coop-tower','winter-wonder'].map(id=>byId(D.guides,id));
