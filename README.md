@@ -2,6 +2,12 @@
 
 Published at https://dr4lera.github.io/tallgrass-wiki/ . Static HTML, CSS and JavaScript; no account connection or game writes.
 
+## New Year Fireworks and Companion 0.1.1
+
+The [0.83.0 release notes](https://github.com/SoulStackStudio/tallgrass/releases/tag/v0.83.0) cover the New Year Fireworks event, raid schedule and breeding changes. The wiki includes nine new costumes, updated raid assets and the corrected White-Striped Basculin family. Run `node tests/fireworks.cjs` to check the event dates, launch and raid costumes, inheritance and art.
+
+[Companion downloads and setup](https://dr4lera.github.io/tallgrass-wiki/#/guide/companion) point to versioned GitHub Release files. The separate desktop app reads a local game save. The public wiki needs no save file.
+
 ## Refresh through 0.82.1
 
 Official 0.82.0 release notes were checked on December 23, 2026. The Christmas event now lasts through December 31 (UTC); the update also fixes Glitched Nincada → Shedinja inheritance, Genesect Drive displays, and the cleanup Snowflake tooltip. Combat is freshly extracted from the installed 0.82.0 client. All five creature data files are byte-identical to the 0.81.2 assets, and the extracted gameplay constants and Style catalogs are unchanged except future-dated Midnight metadata. The 0.82.1 tools expose Midnight with explicit live-event eligibility, model its exclusion with Gilded/Glitched, and render Midnight breeding previews. Its fallback event date is not a live release announcement. Achievement, bounty, breeding-formula and other separately dated references retain their original verification labels. See evidence/catalog-0.82.0.json and evidence/raid-0.82.0.json.

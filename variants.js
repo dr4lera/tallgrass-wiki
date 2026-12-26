@@ -80,6 +80,7 @@ function filteredVariantChance(def,st){return constrainedVariantChance(st,def,va
 function currentLookChance(def,st){return st.source==='daycare'&&typeof breedingCurrentFacts!=='undefined'&&breedingCurrentFacts?.ok&&document.querySelector('#breeding-builders')?breedingCurrentFacts.babies.reduce((n,b)=>n+b.share*filteredVariantChance(def,babyVariantState(b,st)),0):filteredVariantChance(def,st);}
 function costumeEligible(c,now=Date.now()){
  if(!c||c.once||c.boss||['pikachu-gift','eevee-cosy','psyduck-lights','shuckle-gift'].includes(c.slug))return false;
+ if(c.event==='newyear26')return now>=Date.parse('2026-12-27T00:00:00Z')&&now<Date.parse('2027-01-04T00:00:00Z');
  if(c.event==='winter26'){const early=c.slug.endsWith('-snow');const start=early?'2026-12-01T00:00:00Z':'2026-12-18T00:00:00Z';return now>=Date.parse(start)&&now<Date.parse('2027-01-01T00:00:00Z');}
  if(c.event==='golden_leaf')return now>=Date.parse('2026-11-18T00:00:00Z')&&now<Date.parse('2026-11-29T00:00:00Z');
  return !c.event&&now<Date.parse(D.breedingRules.costumeInheritance.endsAtUtc);
