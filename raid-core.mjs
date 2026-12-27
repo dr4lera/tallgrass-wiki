@@ -6,7 +6,7 @@ export async function initRaidEngine(){
  globalThis.window??={addEventListener(){},dispatchEvent(){},location:{hostname:'localhost',protocol:'file:'}};
  globalThis.localStorage??={getItem:()=>null,setItem(){},removeItem(){}};
  globalThis.fetch=async input=>{const rel=String(input);if(!/^\.\/creatures\/(index|battle|tutor|megas|costumes)\.json$/.test(rel))throw Error('Only bundled combat data can be loaded.');return nativeFetch(new URL(rel,root),{cache:'no-cache'});};
- const [net,battle,game]=await Promise.all([import('./raid-engine/net-D1t_4bMR.js'),import('./raid-engine/battle-_iSXibO5.js'),import('./raid-engine/game-Zm_ZLUed.js')]);
+ const [net,battle,game]=await Promise.all([import('./raid-engine/net-CgOTBUwP.js'),import('./raid-engine/battle-6ODMq3nS.js'),import('./raid-engine/game-Cy7m8KW5.js')]);
  await Promise.all([battle.en(),battle.Q(),battle.$()]);net.xo.on=true;battle.d.on=true;battle.c.v=1;
  const [catalog,db,tutor]=await Promise.all(['./raid-catalog.json','./raid-engine/creatures/battle.json','./raid-engine/creatures/tutor.json'].map(async p=>{const r=await nativeFetch(new URL(p,import.meta.url),{cache:'no-cache'});if(!r.ok)throw Error('Combat data could not be loaded. Reload and try again.');return r.json();}));
  engine={net,battle,game,catalog,db,tutor,species:new Map(catalog.species.map(p=>[p.slug,p]))};return engine;
@@ -43,6 +43,6 @@ export async function simulateRaid(config,progress=()=>{}){
   if((i+1)%12===0){progress({done:i+1,total:c.trials});await new Promise(r=>setTimeout(r,0));}
  }
  const sorted=[...points].sort((a,b)=>a-b),avg=points.reduce((a,b)=>a+b)/points.length,variance=points.reduce((a,b)=>a+(b-avg)**2,0)/Math.max(1,points.length-1);
- const result={version:'0.83.0',cap:c.cap,avg:Math.round(avg),lo:sorted[Math.floor(sorted.length*.1)],hi:sorted[Math.min(sorted.length-1,Math.floor(sorted.length*.9))],min:sorted[0],max:sorted.at(-1),standardError:Math.round(Math.sqrt(variance/points.length)),trials:points.length,thresholds:[10000,20000,35000,50000,60000,99000].map(target=>({target,hits:points.filter(p=>p>=target).length,rate:points.filter(p=>p>=target).length/points.length})),points,trace,team:c.team.map(p=>({slug:p.slug,id:p.id,role:e.game.ts(p.slug),stats:e.game.es(p.slug,p.level,p,p.moves).stats,ability:e.battle.nt(p),...Object.fromEntries(Object.entries(contributions[p.id]).map(([k,v])=>[k,Math.round(v/points.length*10)/10]))})),leader:e.game.Po(c.team).lead?.name||'None',synergies:e.game.Po(c.team).on};
+ const result={version:'0.83.1',cap:c.cap,avg:Math.round(avg),lo:sorted[Math.floor(sorted.length*.1)],hi:sorted[Math.min(sorted.length-1,Math.floor(sorted.length*.9))],min:sorted[0],max:sorted.at(-1),standardError:Math.round(Math.sqrt(variance/points.length)),trials:points.length,thresholds:[10000,20000,35000,50000,60000,99000].map(target=>({target,hits:points.filter(p=>p>=target).length,rate:points.filter(p=>p>=target).length/points.length})),points,trace,team:c.team.map(p=>({slug:p.slug,id:p.id,role:e.game.ts(p.slug),stats:e.game.es(p.slug,p.level,p,p.moves).stats,ability:e.battle.nt(p),...Object.fromEntries(Object.entries(contributions[p.id]).map(([k,v])=>[k,Math.round(v/points.length*10)/10]))})),leader:e.game.Po(c.team).lead?.name||'None',synergies:e.game.Po(c.team).on};
  globalThis.__tgPlannerGenes=Object.create(null);return result;
 }

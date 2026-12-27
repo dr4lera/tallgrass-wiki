@@ -36,10 +36,10 @@ function nav(){
 }
 // Keep distribution links identical on the home page and in the guide.
 const companionRelease='https://github.com/dr4lera/tallgrass-wiki/releases';
-const companionTag='companion-v0.1.1';
+const companionTag='companion-v0.1.2';
 const companionDownloads=[
- ['Windows x64','EXE','Tallgrass-Companion-0.1.1-Windows-x64.exe'],
- ['Mac · Apple silicon','DMG','Tallgrass-Companion-0.1.1-macOS-arm64.dmg']
+ ['Windows x64','EXE','Tallgrass-Companion-0.1.2-Windows-x64.exe'],
+ ['Mac · Apple silicon','DMG','Tallgrass-Companion-0.1.2-macOS-arm64.dmg']
 ];
 function companionLinks(){
  return `<div class="companion-links">${companionDownloads.map(([platform,format,file])=>`<a class="btn" href="${companionRelease}/download/${companionTag}/${file}" aria-label="Download Tallgrass Companion for ${platform} (${format})"><span>${platform}</span><small>${format} ↓</small></a>`).join('')}</div>`;
@@ -50,14 +50,14 @@ function companionHome(){
    <p>Build raid squads from your own Pokémon and track encounters as Tallgrass saves. This fan-made desktop app reads your local save and leaves the game unchanged.</p>
    <a class="text-link" href="#/guide/companion">Installation and first raid ↗</a>
   </div>
-  <div>${companionLinks()}<p class="companion-version">v0.1.1 · For Tallgrass 0.83.0</p></div>
+  <div>${companionLinks()}<p class="companion-version">v0.1.2 · For Tallgrass 0.83.1</p></div>
  </section>`;
 }
 const companionGuide={
- id:'companion',category:'Getting started',title:'Get started with Tallgrass Companion',verifiedVersion:'0.83.0',
+ id:'companion',category:'Getting started',title:'Get started with Tallgrass Companion',verifiedVersion:'0.83.1',
  summary:'Download the desktop app for Windows or Mac, check your collection and plan your first raid with Pokémon you own.',
  sections:[
-  {heading:'Install Companion 0.1.1',bullets:[
+  {heading:'Install Companion 0.1.2',bullets:[
    'Windows 10 or later (x64) — Run the EXE. It opens in a Microsoft Edge app window when available, or in your default browser.',
    'Mac with Apple silicon — On macOS 13.5 or later, open the DMG, drag Tallgrass Companion to Applications, then open it from Applications.',
    'Both downloads include the runtime. The Windows build is unsigned. The Mac build is ad-hoc signed and has no Apple notarization. Compare the file with SHA256SUMS.txt on the linked release if your system warns about the publisher. On Mac, after attempting to open a verified copy, you can approve it in System Settings → Privacy & Security → Open Anyway.'
@@ -76,7 +76,7 @@ const companionGuide={
   ]}
  ],
  related:['raids','pokeradar','pc-stacks'],
- sources:[{title:'Download the plain-text setup guide',url:companionRelease+'/download/'+companionTag+'/Getting-Started.txt'},{title:'Companion 0.1.1 release notes and files',url:companionRelease+'/tag/'+companionTag}]
+ sources:[{title:'Download the plain-text setup guide',url:companionRelease+'/download/'+companionTag+'/Getting-Started.txt'},{title:'Companion 0.1.2 release notes and files',url:companionRelease+'/tag/'+companionTag}]
 };
 function home(){
  const featured=['new-year-fireworks','glitched','mirage','full-art-cards','live-3v3','coop-tower'].map(id=>byId(D.guides,id));
@@ -243,7 +243,7 @@ function updateOdds(){
    const chosen=traits.filter((t,i)=>bits&(1<<i));
    const chance=exactPatternChance(st,traits,chosen);if(chance>0)allPatterns.push([esc(chosen.map(nice).join(' + ')||'Normal · no rare traits'),probability(chance)]);
  }
- body+=`<details class="article-section"><summary>${allPatterns.length} possible patterns · 0.83.0 model</summary><p>Combinations of eleven traits: Shiny, Void, Prismatic, Perfect, Alpha, Costume, Spectral, Mirage, Midnight, Gilded and Glitched. Seasonal layers share one slot; Midnight cannot combine with Gilded or Glitched. Gilded rolls independently of Void, Prismatic and Spectral where its source and eligibility permit it; Safari does not roll Gilded. Each row requires its named traits and excludes every unlisted trait. This complete table uses the source, rank, Charm, season and parent setup above; it does not apply the individual combination filters. Zero-chance combinations are hidden.</p>${table(['Exact traits','Chance per qualifying roll'],allPatterns)}</details>`;
+ body+=`<details class="article-section"><summary>${allPatterns.length} possible patterns · 0.83.1 model</summary><p>Combinations of eleven traits: Shiny, Void, Prismatic, Perfect, Alpha, Costume, Spectral, Mirage, Midnight, Gilded and Glitched. Seasonal layers share one slot; Midnight cannot combine with Gilded or Glitched. Gilded rolls independently of Void, Prismatic and Spectral where its source and eligibility permit it; Safari does not roll Gilded. Each row requires its named traits and excludes every unlisted trait. This complete table uses the source, rank, Charm, season and parent setup above; it does not apply the individual combination filters. Zero-chance combinations are hidden.</p>${table(['Exact traits','Chance per qualifying roll'],allPatterns)}</details>`;
  body+=section('How to read these odds','<p>These are chances per eligible encounter or egg. “1 in” values are rounded reciprocals, not a guaranteed number of attempts. Finding a look and successfully catching it are separate events. Source-specific rewards can have their own rules; use the matching guide.</p>');
  $('#odds-results').innerHTML=body;if($('#breeding-results'))renderBreedingResults(st);
 }
@@ -251,7 +251,7 @@ function route(){
  if(!D)return;if($('#search-dialog').open)$('#search-dialog').close();const [kind='',raw='']=location.hash.replace(/^#\/?/,'').split('/');const id=decodeURIComponent(raw);page=1;
  let html=kind===''?home():kind==='guides'?guides():kind==='guide'?guide(id):kind==='pokemon'?(id?pokemonDetail(id):catalog(kind)):kind==='moves'?catalog(kind):kind==='move'?moveDetail(id):kind==='islands'?islands():kind==='island'?islands(id):kind==='looks'?rareLooksPage():kind==='odds'?oddsPage():kind==='breeding'?oddsPage(true):kind==='raid-builder'?raidBuilderPage():kind==='team-builder'?teamBuilderPage():kind==='safari'?safariPage():kind==='forge'?forgePage():refs[kind]?catalog(kind):referenceDetail(kind,id);
  if(kind==='forge')html=legacyModelNote(kind)+html;
- if(['pokemon','moves','move','items','held-items','cosmetics','abilities','ability','achievements','ranks','bounties','upgrades','islands','island','team-builder'].includes(kind))html='<div class="note-band"><div><h3>Reference catalog: '+esc(D.catalogVerifiedVersion)+'</h3><p>Feature guides are reviewed through '+esc(D.version)+'. The raid engine and costume catalog use Tallgrass 0.83.0. Individual guides retain their review dates. Live shop stock, event settings and ownership remain in the game.</p></div></div>'+html;
+ if(['pokemon','moves','move','items','held-items','cosmetics','abilities','ability','achievements','ranks','bounties','upgrades','islands','island','team-builder'].includes(kind))html='<div class="note-band"><div><h3>Reference catalog: '+esc(D.catalogVerifiedVersion)+'</h3><p>Feature guides are reviewed through '+esc(D.version)+'. The raid engine and costume catalog use Tallgrass 0.83.1. Individual guides retain their review dates. Live shop stock, event settings and ownership remain in the game.</p></div></div>'+html;
  $('#content').innerHTML=html;document.body.classList.remove('menu-open');window.scrollTo(0,0);
  const route=location.hash.replace(/^#\/?/,'');$('#navigation').querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.dataset.route===route||(kind==='team-builder'&&a.dataset.route==='team-builder')));
  document.title=($('#content h1')?.textContent||'Tallgrass')+' · Tallgrass Fan-Made Wiki';
@@ -275,4 +275,4 @@ function search(){
 }
 function openSearch(){$('#search-dialog').showModal();search();$('#search-input').focus();}
 $('#menu').onclick=()=>document.body.classList.toggle('menu-open');$('#shade').onclick=()=>document.body.classList.remove('menu-open');$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;$('#theme').setAttribute('aria-pressed',String(t==='dark'));try{localStorage.setItem('tg-wiki-theme',t);}catch{}};$('#search-open').onclick=openSearch;$('#search-close').onclick=()=>$('#search-dialog').close();$('#search-input').oninput=search;$('#search-input').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const a=$('#search-results a');if(a){a.click();$('#search-dialog').close();}}};document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}});window.addEventListener('hashchange',route);
-Promise.all(['data.json?v=0830-011','updates.json?v=0830-011'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Could not load reference');return r.json();}))).then(([base,updates])=>{const replacements=new Map(updates.guides.map(g=>[g.id,g]));D={...base,...updates,guides:[...base.guides.map(g=>replacements.get(g.id)||g),...updates.guides.filter(g=>!base.guides.some(old=>old.id===g.id))]};D.guides.push(companionGuide);$('#theme').setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));nav();indexSearch();route();}).catch(()=>{$('#content').innerHTML=empty('The reference could not load. Please refresh to try again.');});
+Promise.all(['data.json?v=0831-012','updates.json?v=0831-012'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Could not load reference');return r.json();}))).then(([base,updates])=>{const replacements=new Map(updates.guides.map(g=>[g.id,g]));D={...base,...updates,guides:[...base.guides.map(g=>replacements.get(g.id)||g),...updates.guides.filter(g=>!base.guides.some(old=>old.id===g.id))]};D.guides.push(companionGuide);$('#theme').setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));nav();indexSearch();route();}).catch(()=>{$('#content').innerHTML=empty('The reference could not load. Please refresh to try again.');});
