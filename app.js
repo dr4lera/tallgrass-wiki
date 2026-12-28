@@ -36,13 +36,13 @@ function nav(){
 }
 // Keep distribution links identical on the home page and in the guide.
 const companionRelease='https://github.com/dr4lera/tallgrass-wiki/releases';
-const companionTag='companion-v0.1.3';
+const companionTag='companion-v0.1.4';
 const companionDownloads=[
- ['Windows x64','EXE','Tallgrass-Companion-0.1.3-Windows-x64.exe'],
- ['Mac · Apple silicon','DMG','Tallgrass-Companion-0.1.3-macOS-arm64.dmg']
+ ['Windows x64','EXE','Tallgrass-Companion-Windows-x64.exe'],
+ ['Mac · Apple silicon','DMG','Tallgrass-Companion-macOS-arm64.dmg']
 ];
 function companionLinks(){
- return `<div class="companion-links">${companionDownloads.map(([platform,format,file])=>`<a class="btn" href="${companionRelease}/download/${companionTag}/${file}" aria-label="Download Tallgrass Companion for ${platform} (${format})"><span>${platform}</span><small>${format} ↓</small></a>`).join('')}</div>`;
+ return `<div class="companion-links">${companionDownloads.map(([platform,format,file])=>`<a class="btn" href="${companionRelease}/latest/download/${file}" aria-label="Download Tallgrass Companion for ${platform} (${format})"><span>${platform}</span><small>${format} ↓</small></a>`).join('')}</div>`;
 }
 function companionHome(){
  return `<section class="companion-download" aria-labelledby="companion-title">
@@ -50,18 +50,19 @@ function companionHome(){
    <p>Build raid squads from your own Pokémon and track encounters as Tallgrass saves. This fan-made desktop app reads your local save and leaves the game unchanged.</p>
    <a class="text-link" href="#/guide/companion">Installation and first raid ↗</a>
   </div>
-  <div>${companionLinks()}<p class="companion-version">v0.1.3 · For Tallgrass 0.83.1</p></div>
+  <div>${companionLinks()}<p class="companion-version">v0.1.4 · For Tallgrass 0.83.1</p></div>
  </section>`;
 }
 const companionGuide={
  id:'companion',category:'Getting started',title:'Get started with Tallgrass Companion',verifiedVersion:'0.83.1',
  summary:'Download the desktop app for Windows or Mac, check your collection and plan your first raid with Pokémon you own.',
  sections:[
-  {heading:'Install Companion 0.1.3',bullets:[
+  {heading:'Install Companion 0.1.4',bullets:[
    'Windows 10 or later (x64) — Run the EXE. It opens in a Microsoft Edge app window when available, or in your default browser.',
    'Mac with Apple silicon — On macOS 13.5 or later, open the DMG, drag Tallgrass Companion to Applications, then open it from Applications.',
    'Both downloads include the runtime. The Windows build is unsigned. The Mac build is ad-hoc signed and has no Apple notarization. Compare the file with SHA256SUMS.txt on the linked release if your system warns about the publisher. On Mac, after attempting to open a verified copy, you can approve it in System Settings → Privacy & Security → Open Anyway.'
   ]},
+  {heading:'Keep both apps current',paragraphs:['Use the latest download buttons here or GitHub Releases → Latest. The companion header shows its own build number separately from its bundled engine. Close an older running companion before opening the new download.', 'Companion 0.1.4 fixes version detection when a newer full Tallgrass installation sits beside older cached update folders. It checks the game installation and completed updates together, following the game loader rules.', 'If the detected game is genuinely older than the engine, update Tallgrass from its official release page, launch it, then press Recheck versions. If the game is newer than the engine, get the latest companion. Unknown or conflicting versions keep team calculations paused while reference tools remain available.']},
   {heading:'Check your collection',paragraphs:[
    'Play Tallgrass on this computer until it saves, then open Companion under the same user account. Look for your Pokémon count. If it is missing, confirm that the desktop game has saved locally and reopen Companion.',
    'Companion looks for save.json in the Glowbugs Hunt folder under %APPDATA% on Windows or ~/Library/Application Support on Mac. The app reads your local game save. You don’t need to upload a save, enter a game password or install anything inside Tallgrass.'
@@ -70,14 +71,14 @@ const companionGuide={
    'In Teams, select Raids. Enter the boss and level shown in your game, then choose Suggest raid squad. Compare the simulated damage with your current squad. Results vary between fights.',
    'Use each slot’s checklist to find that individual in your PC, swap and pin moves, and equip its held item. The checkboxes remember your progress. Choose “View costs and checklist” before spending Candy or money on an optional upgrade. Companion never spends resources or equips a team for you.'
   ]},
-  {heading:'Aim for the raid cap',paragraphs:['The search targets the 99,000 cap for the selected boss. It compares coordinated leaders, move order, held items, support and breaker combinations. Optional funded lineups are searched separately from free changes; open their costs and setup checklist before spending.', 'Use the four moves in the exact listed order. Move slots can change which attack the raid AI chooses. Cap frequency and low-roll results describe the simulated trials; a high average does not guarantee every hit reaches 99,000.'],bullets:['Version 0.1.3 fixes move-order search and finalist fallback checks. Old optimizer forecasts are cleared while legal saved teams are retested under current rules.','Upgrades can use a different main attacker from the free team. Their average damage, resource totals and checklist appear with the recommendation.']},
+  {heading:'Aim for the raid cap',paragraphs:['The search targets the 99,000 cap for the selected boss. It compares coordinated leaders, move order, held items, support and breaker combinations. Optional funded lineups are searched separately from free changes; open their costs and setup checklist before spending.', 'Use the four moves in the exact listed order. Move slots can change which attack the raid AI chooses. Cap frequency and low-roll results describe the simulated trials; a high average does not guarantee every hit reaches 99,000.'],bullets:['Version 0.1.4 fixes move-order search and finalist fallback checks. Old optimizer forecasts are cleared while legal saved teams are retested under current rules.','Upgrades can use a different main attacker from the free team. Their average damage, resource totals and checklist appear with the recommendation.']},
   {heading:'Explore the other tools',paragraphs:[
    'Safari compares expected trip rewards and upgrade costs. Market shows available local sales or purchase data. Open the breeding, Tower or Altar tools to plan those activities.',
    'Open Encounters to follow your saved total and Radar chain. Counts can jump by several encounters when the game saves. Recent catches cover only the entries still in the saved log.'
   ]}
  ],
  related:['raids','pokeradar','pc-stacks'],
- sources:[{title:'Download the plain-text setup guide',url:companionRelease+'/download/'+companionTag+'/Getting-Started.txt'},{title:'Companion 0.1.3 release notes and files',url:companionRelease+'/tag/'+companionTag}]
+ sources:[{title:'Download the plain-text setup guide',url:companionRelease+'/download/'+companionTag+'/Getting-Started.txt'},{title:'Companion 0.1.4 release notes and files',url:companionRelease+'/tag/'+companionTag}]
 };
 function home(){
  const featured=['new-year-fireworks','glitched','mirage','full-art-cards','live-3v3','coop-tower'].map(id=>byId(D.guides,id));
@@ -276,4 +277,4 @@ function search(){
 }
 function openSearch(){$('#search-dialog').showModal();search();$('#search-input').focus();}
 $('#menu').onclick=()=>document.body.classList.toggle('menu-open');$('#shade').onclick=()=>document.body.classList.remove('menu-open');$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;$('#theme').setAttribute('aria-pressed',String(t==='dark'));try{localStorage.setItem('tg-wiki-theme',t);}catch{}};$('#search-open').onclick=openSearch;$('#search-close').onclick=()=>$('#search-dialog').close();$('#search-input').oninput=search;$('#search-input').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const a=$('#search-results a');if(a){a.click();$('#search-dialog').close();}}};document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}});window.addEventListener('hashchange',route);
-Promise.all(['data.json?v=0831-013','updates.json?v=0831-013'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Could not load reference');return r.json();}))).then(([base,updates])=>{const replacements=new Map(updates.guides.map(g=>[g.id,g]));D={...base,...updates,guides:[...base.guides.map(g=>replacements.get(g.id)||g),...updates.guides.filter(g=>!base.guides.some(old=>old.id===g.id))]};D.guides.push(companionGuide);$('#theme').setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));nav();indexSearch();route();}).catch(()=>{$('#content').innerHTML=empty('The reference could not load. Please refresh to try again.');});
+Promise.all(['data.json?v=0831-014','updates.json?v=0831-014'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Could not load reference');return r.json();}))).then(([base,updates])=>{const replacements=new Map(updates.guides.map(g=>[g.id,g]));D={...base,...updates,guides:[...base.guides.map(g=>replacements.get(g.id)||g),...updates.guides.filter(g=>!base.guides.some(old=>old.id===g.id))]};D.guides.push(companionGuide);$('#theme').setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));nav();indexSearch();route();}).catch(()=>{$('#content').innerHTML=empty('The reference could not load. Please refresh to try again.');});

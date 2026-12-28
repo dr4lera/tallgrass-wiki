@@ -2,11 +2,17 @@
 
 Published at https://dr4lera.github.io/tallgrass-wiki/ . Static HTML, CSS and JavaScript; no account connection or game writes.
 
-## New Year Fireworks and Companion 0.1.1
+## Current Companion 0.1.4 · Tallgrass 0.83.1
+
+Always use the [latest release](https://github.com/dr4lera/tallgrass-wiki/releases/latest). Direct downloads: [Windows x64](https://github.com/dr4lera/tallgrass-wiki/releases/latest/download/Tallgrass-Companion-Windows-x64.exe) · [Mac Apple silicon](https://github.com/dr4lera/tallgrass-wiki/releases/latest/download/Tallgrass-Companion-macOS-arm64.dmg).
+
+The app header displays Companion and engine versions separately. Version 0.1.4 fixes stale cached-folder detection; it checks the installed game package and completed updates. A real game/engine mismatch remains blocked. Use the in-app official update links, close older copies, launch Tallgrass, then press Recheck versions. No save or game-file changes are required.
+
+## New Year Fireworks
 
 The [0.83.0 release notes](https://github.com/SoulStackStudio/tallgrass/releases/tag/v0.83.0) cover the New Year Fireworks event, raid schedule and breeding changes. The wiki includes nine new costumes, updated raid assets and the corrected White-Striped Basculin family. Run `node tests/fireworks.cjs` to check the event dates, launch and raid costumes, inheritance and art.
 
-[Companion downloads and setup](https://dr4lera.github.io/tallgrass-wiki/#/guide/companion) point to versioned GitHub Release files. The separate desktop app reads a local game save. The public wiki needs no save file.
+[Companion downloads and setup](https://dr4lera.github.io/tallgrass-wiki/#/guide/companion) point to the latest GitHub Release files. The separate desktop app reads a local game save. The public wiki needs no save file.
 
 ## Refresh through 0.82.1
 
