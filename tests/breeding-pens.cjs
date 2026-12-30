@@ -21,6 +21,27 @@ assert(Math.abs(run('combinedPenVariantChance([.1,.2],[1,1])')-.28)<1e-12);asser
 ctx.saved={eggs:1,fields:{'breed-mon-0':'Torchic','breed-mon-1':'Torchic','breed-mirage-0':true,'breed-shiny-0':true,'odds-rank':'0','odds-charm':'0','odds-season':'off','breed-island-0':'town','breed-island-1':'town','glitch-unlocked':'false'},families:{torchic:true}};
 const model=run('breedingPenVariantModel(saved)');assert(model.ok);assert(model.state.familyStates[0].p.glitched>0);assert(model.state.familyStates[0].p.mirage>0);assert.equal(model.state.familyStates[0].p.spectral,0);ctx.saved.families.torchic=false;assert.equal(run('breedingPenVariantModel(saved).state.familyStates[0].p.glitched'),0);ctx.saved.fields['breed-mon-1']='Mewtwo';assert.equal(run('breedingPenVariantModel(saved).ok'),false);console.log('PASS combined multi-pen independent probabilities, egg exclusions, tiny chances, per-pen parent models and family unlocks.');
 
+// Tallgrass 0.83.2 compares the parents' recorded origin directly.
+ctx.saved.fields['breed-mon-1']='Torchic';
+ctx.saved.fields['breed-island-0']='missing';
+ctx.saved.fields['breed-island-1']='safari';
+ctx.saved.fields['breed-umbral-0']=true;
+const voidBase=run('D.odds.wildByRankCharm[0].marginal.shiny.probability')/2;
+const penVoid=()=>run('breedingPenVariantModel(saved).state.familyStates[0].p.umbral');
+assert(Math.abs(penVoid()-(2*voidBase+1/384))<1e-12);
+ctx.saved.fields['breed-forged-umbral-0']=true;
+assert(Math.abs(penVoid()-2*voidBase)<1e-12);
+ctx.saved.fields['breed-island-1']='missing';
+assert(Math.abs(penVoid()-voidBase)<1e-12);
+ctx.saved.fields['breed-island-1']='town';
+ctx.saved.fields['breed-origin-bonus']='false';
+assert(Math.abs(penVoid()-voidBase)<1e-12);
+ctx.saved.fields['midnight-active']='true';
+const penMidnight=()=>run('breedingPenVariantModel(saved).state.familyStates[0].p.midnight');
+const withMirage=penMidnight();
+ctx.saved.fields['mirage-active']='false';
+assert(penMidnight()>withMirage);
+
 assert(!fs.readFileSync("breeding-all-pens.js","utf8").includes("data-pen-eggs"));
 
 assert.equal(run('combinedPenVariantChance([1/64],[1])'),1/64);

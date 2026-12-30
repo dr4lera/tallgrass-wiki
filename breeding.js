@@ -12,7 +12,7 @@ function natureOptions(selected='Hardy'){
  return D.natures.map(n=>`<option value="${esc(n.name)}" ${n.name===selected?'selected':''}>${esc(n.name)}</option>`).join('');
 }
 function parentCard(i,slug,costume='',alpha=false){
- return `<section class="article-section parent-card"><div class="parent-heading"><span class="card-icon">${i+1}</span><h2>Parent ${i+1}</h2></div><label class="builder-label">Pokémon<input id="breed-mon-${i}" list="breeding-options" value="${esc(mon(slug).name)}" autocomplete="off" aria-label="Parent ${i+1} Pokémon"></label><div id="breed-preview-${i}" class="parent-preview"></div><div class="trait-choices">${PARENT_TRAITS.map(t=>`<label title="${t==='perfect'?'Use the game’s Perfect badge; high IVs alone do not add the parent bonus.':nice(t)}"><input id="breed-${t}-${i}" type="checkbox" ${t==='alpha'&&alpha?'checked':''}>${nice(t)}</label>`).join('')}</div><div class="forged-parent"><span>Which looks above were forged at the Altar? Forged looks add no egg bonus.</span><div class="trait-choices">${['shiny','umbral','prismana'].map(t=>`<label><input type="checkbox" id="breed-forged-${t}-${i}">${nice(t)} forged</label>`).join('')}</div></div><div class="filters"><label>Costume<select id="breed-costume-${i}" data-species="${slug}">${costumeOptions(slug,costume)}</select></label><label>Caught on<select id="breed-island-${i}"><option value="missing">Not recorded</option>${D.regions.map(r=>`<option value="${r.id}" ${r.id==='town'?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label><label>Born nature<select id="breed-nature-${i}">${natureOptions()}</select></label><label>Held item<select id="breed-item-${i}"><option value="">None</option>${D.heldItems.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label></div></section>`;
+ return `<section class="article-section parent-card"><div class="parent-heading"><span class="card-icon">${i+1}</span><h2>Parent ${i+1}</h2></div><label class="builder-label">Pokémon<input id="breed-mon-${i}" list="breeding-options" value="${esc(mon(slug).name)}" autocomplete="off" aria-label="Parent ${i+1} Pokémon"></label><div id="breed-preview-${i}" class="parent-preview"></div><div class="trait-choices">${PARENT_TRAITS.map(t=>`<label title="${t==='perfect'?'Use the game’s Perfect badge; high IVs alone do not add the parent bonus.':nice(t)}"><input id="breed-${t}-${i}" type="checkbox" ${t==='alpha'&&alpha?'checked':''}>${nice(t)}</label>`).join('')}</div><div class="forged-parent"><span>Which looks above were forged at the Altar? Forged looks add no egg bonus.</span><div class="trait-choices">${['shiny','umbral','prismana'].map(t=>`<label><input type="checkbox" id="breed-forged-${t}-${i}">${nice(t)} forged</label>`).join('')}</div></div><div class="filters"><label>Costume<select id="breed-costume-${i}" data-species="${slug}">${costumeOptions(slug,costume)}</select></label><label>Caught on<select id="breed-island-${i}"><option value="missing">Not recorded</option><option value="safari">Safari Zone</option>${D.regions.map(r=>`<option value="${r.id}" ${r.id==='town'?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label><label>Born nature<select id="breed-nature-${i}">${natureOptions()}</select></label><label>Held item<select id="breed-item-${i}"><option value="">None</option>${D.heldItems.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label></div></section>`;
 }
 // 0.81.2 uf()/hf(): additive look bonuses, with separate Nanny and Hearth caps.
 function breedingSpeedValues(kind){
@@ -30,6 +30,9 @@ function readBreedingParent(i){
  const costume=$('#breed-costume-'+i);
  if(costume.dataset.species!==p.slug){costume.innerHTML=costumeOptions(p.slug);costume.dataset.species=p.slug;}
  return normalizeParentTraits({p,forged:Object.fromEntries(['shiny','umbral','prismana'].map(t=>[t,$(`#breed-forged-${t}-${i}`).checked])),costume:costume.value,island:$('#breed-island-'+i).value,item:$('#breed-item-'+i).value,nature:$('#breed-nature-'+i).value,...Object.fromEntries(PARENT_TRAITS.map(t=>[t,$(`#breed-${t}-${i}`).checked]))});
+}
+function breedingIslandBonus(parents,mode){
+ return mode==='auto'?parents[0].island!==parents[1].island:mode==='true';
 }
 function natureInheritance(a,b){
  const holders=[a,b].filter(p=>p.item==='everstone');
@@ -59,10 +62,11 @@ function pairFacts(a,b){
  const same=ra.babySlug===rb.babySlug,shared=a.p.types.filter(t=>b.p.types.includes(t));
  if(!da&&!db&&!same&&!shared.length)return {ok:false,reason:'These parents share neither an evolution family nor a type, and neither is Ditto.'};
  const roots=da?[rb.babySlug]:db?[ra.babySlug]:same?[ra.babySlug]:[ra.babySlug,rb.babySlug];
- const halloween=new Set(D.breedingRules.costumes.filter(c=>costumeEligible(c)).map(c=>c.slug));
+ const activeCostumes=D.breedingRules.costumes.filter(c=>costumeEligible(c));
+ const eventOrder=['golden_leaf','winter26','newyear26','halloween'];
  const eventActive=costumeInheritanceActive();
  const dressed=[a,b].filter(p=>{const c=D.breedingRules.costumes.find(c=>c.slug===p.costume);return c&&!c.once&&!c.boss&&!['pikachu-gift','eevee-cosy','psyduck-lights','shuckle-gift'].includes(c.slug)}).length;
- const babies=roots.flatMap(slug=>{const fits=[...new Set(eventActive?[a,b].map(p=>halloween.has(p.costume)?inheritedBabyCostume(p.costume,slug):null).filter(Boolean):[])];const chance=fits.length?(dressed>=2?1:.5):0;return [...fits.map(costume=>({slug,share:chance/roots.length/fits.length,costume})),...chance<1?[{slug,share:(1-chance)/roots.length,costume:null}]:[]];});
+ const babies=roots.flatMap(slug=>{const fits=eventOrder.map(event=>[...new Set([a,b].filter(p=>activeCostumes.some(c=>c.slug===p.costume&&(c.event||'halloween')===event)).map(p=>inheritedBabyCostume(p.costume,slug)).filter(Boolean))]).find(matches=>matches.length)||[];const chance=fits.length?(dressed>=2?1:.5):0;return [...fits.map(costume=>({slug,share:chance/roots.length/fits.length,costume})),...chance<1?[{slug,share:(1-chance)/roots.length,costume:null}]:[]];});
  return {ok:true,encounters:same&&!da&&!db?D.breedingRules.production.sameFamilyEncountersPerEgg:D.breedingRules.production.normalEncountersPerEgg,babies,costume:babies.reduce((n,b)=>n+(b.costume?b.share:0),0),eventActive,nature:natureInheritance(a,b),reason:da||db?'Ditto follows the other parent’s family.':same?'Same-family pair.':`Shared type: ${shared.map(nice).join(' / ')}. Each parent family is equally likely; costumes then roll within that family.`};
 }
 function syncBreeding(){
@@ -75,7 +79,7 @@ function syncBreeding(){
  if(facts.ok){
   for(const t of PARENT_TRAITS)$('#parents-'+t).value=String(parents.filter(p=>p[t]&&!p.forged?.[t]).length);
   const islandChoice=$('#breed-origin-bonus')?.value||'auto';
-  $('#parents-islands').value=islandChoice==='auto'?String(!parents.some(p=>p.island==='missing')&&parents[0].island!==parents[1].island):islandChoice;
+  $('#parents-islands').value=String(breedingIslandBonus(parents,islandChoice));
   $('#parents-knot').value=String(parents.some(p=>p.item==='destiny_knot'));
   $('#parents-costume').value=String(facts.costume);
  }
