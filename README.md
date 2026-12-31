@@ -2,7 +2,9 @@
 
 Published at https://dr4lera.github.io/tallgrass-wiki/ . Static HTML, CSS and JavaScript; no account connection or game writes.
 
-## Current Companion 0.1.4 · Tallgrass 0.83.1
+## Companion 0.1.4 · bundled engine 0.83.1
+
+The wiki covers Tallgrass 0.83.6. The current desktop release blocks team and raid calculations when the installed game is newer than its bundled engine.
 
 Always use the [latest release](https://github.com/dr4lera/tallgrass-wiki/releases/latest). Direct downloads: [Windows x64](https://github.com/dr4lera/tallgrass-wiki/releases/latest/download/Tallgrass-Companion-Windows-x64.exe) · [Mac Apple silicon](https://github.com/dr4lera/tallgrass-wiki/releases/latest/download/Tallgrass-Companion-macOS-arm64.dmg).
 

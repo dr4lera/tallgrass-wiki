@@ -4,7 +4,7 @@ const ctx=vm.createContext({D,Date:class extends Date{static now(){return Date.p
 for(const file of ['variants.js','breeding.js'])vm.runInContext(fs.readFileSync(require.resolve('../'+file),'utf8'),ctx);
 const run=source=>vm.runInContext(source,ctx);
 assert.equal(D.version,'0.83.1');
-assert.equal(u.version,D.version);
+assert.equal(u.version,'0.83.6');
 assert(u.guides.some(g=>g.id==='new-year-fireworks'&&g.sources.some(s=>s.url.endsWith('/releases/tag/v0.83.0'))));
 const party=D.breedingRules.costumes.filter(c=>c.event==='newyear26');
 assert.equal(party.length,9);
