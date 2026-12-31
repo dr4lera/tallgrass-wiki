@@ -36,7 +36,7 @@ function nav(){
 }
 // Keep distribution links identical on the home page and in the guide.
 const companionRelease='https://github.com/dr4lera/tallgrass-wiki/releases';
-const companionTag='companion-v0.1.4';
+const companionTag='companion-v0.1.5';
 const companionDownloads=[
  ['Windows x64','EXE','Tallgrass-Companion-Windows-x64.exe'],
  ['Mac · Apple silicon','DMG','Tallgrass-Companion-macOS-arm64.dmg']
@@ -50,19 +50,19 @@ function companionHome(){
    <p>Build raid squads from your own Pokémon and track encounters as Tallgrass saves. This fan-made desktop app reads your local save and leaves the game unchanged.</p>
    <a class="text-link" href="#/guide/companion">Installation and first raid ↗</a>
   </div>
-  <div>${companionLinks()}<p class="companion-version">v0.1.4 · For Tallgrass 0.83.1</p></div>
+  <div>${companionLinks()}<p class="companion-version">v0.1.5 · For Tallgrass 0.83.6</p></div>
  </section>`;
 }
 const companionGuide={
- id:'companion',category:'Getting started',title:'Get started with Tallgrass Companion',verifiedVersion:'0.83.1',
+ id:'companion',category:'Getting started',title:'Get started with Tallgrass Companion',verifiedVersion:'0.83.6',
  summary:'Download the desktop app for Windows or Mac, check your collection and plan your first raid with Pokémon you own.',
  sections:[
-  {heading:'Install Companion 0.1.4',bullets:[
+  {heading:'Install Companion 0.1.5',bullets:[
    'Windows 10 or later (x64) — Run the EXE. It opens in a Microsoft Edge app window when available, or in your default browser.',
    'Mac with Apple silicon — On macOS 13.5 or later, open the DMG, drag Tallgrass Companion to Applications, then open it from Applications.',
    'Both downloads include the runtime. The Windows build is unsigned. The Mac build is ad-hoc signed and has no Apple notarization. Compare the file with SHA256SUMS.txt on the linked release if your system warns about the publisher. On Mac, after attempting to open a verified copy, you can approve it in System Settings → Privacy & Security → Open Anyway.'
   ]},
-  {heading:'Keep both apps current',paragraphs:['The available desktop build is 0.1.4 with engine 0.83.1. On Tallgrass 0.83.6, its team and raid calculations stay blocked until a compatible desktop build is available.', 'Use the latest download buttons here or GitHub Releases → Latest. The companion header shows its own build number separately from its bundled engine. Close an older running companion before opening the new download.', 'Companion 0.1.4 fixes version detection when a newer full Tallgrass installation sits beside older cached update folders. It checks the game installation and completed updates together, following the game loader rules.', 'If the detected game is genuinely older than the engine, update Tallgrass from its official release page, launch it, then press Recheck versions. If the game is newer than the engine, get the latest companion. Unknown or conflicting versions keep team calculations paused while reference tools remain available.']},
+  {heading:'Keep both apps current',paragraphs:['The available desktop build is 0.1.4 with engine 0.83.1. On Tallgrass 0.83.6, its team and raid calculations stay blocked until a compatible desktop build is available.', 'Use the latest download buttons here or GitHub Releases → Latest. The companion header shows its own build number separately from its bundled engine. Close an older running companion before opening the new download.', 'Companion 0.1.5 updates the bundled raid engine and current-client catalog for Tallgrass 0.83.6. Its engine was compared against 480 seeded battles from the packaged game. It retains the version detection fix for newer full installations beside older cached updates. It checks the game installation and completed updates together, following the game loader rules.', 'If the detected game is genuinely older than the engine, update Tallgrass from its official release page, launch it, then press Recheck versions. If the game is newer than the engine, get the latest companion. Unknown or conflicting versions keep team calculations paused while reference tools remain available.']},
   {heading:'Check your collection',paragraphs:[
    'Play Tallgrass on this computer until it saves, then open Companion under the same user account. Look for your Pokémon count. If it is missing, confirm that the desktop game has saved locally and reopen Companion.',
    'Companion looks for save.json in the Glowbugs Hunt folder under %APPDATA% on Windows or ~/Library/Application Support on Mac. The app reads your local game save. You don’t need to upload a save, enter a game password or install anything inside Tallgrass.'
@@ -78,7 +78,7 @@ const companionGuide={
   ]}
  ],
  related:['raids','pokeradar','pc-stacks'],
- sources:[{title:'Download the plain-text setup guide',url:companionRelease+'/download/'+companionTag+'/Getting-Started.txt'},{title:'Companion 0.1.4 release notes and files',url:companionRelease+'/tag/'+companionTag}]
+ sources:[{title:'Download the plain-text setup guide',url:companionRelease+'/download/'+companionTag+'/Getting-Started.txt'},{title:'Companion 0.1.5 release notes and files',url:companionRelease+'/tag/'+companionTag}]
 };
 function home(){
  const featured=['new-year-fireworks','glitched','mirage','full-art-cards','live-3v3','coop-tower'].map(id=>byId(D.guides,id));
