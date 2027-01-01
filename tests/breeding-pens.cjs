@@ -48,7 +48,7 @@ assert.equal(run('combinedPenVariantChance([1/64],[1])'),1/64);
 
 assert.equal(run('decodeBreedingPens(encodeBreedingPens(Array(5).fill(pens[0]))).length'),5);assert.equal(run('BREEDING_PEN_LIMIT'),5);
 
-assert.deepEqual(Array.from(run("breedingSpeedValues('nanny')")),[1,1.25,1.35,1.4,1.45,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2]);assert.deepEqual(Array.from(run("breedingSpeedValues('hearth')")),[1,1.5,1.75,1.85,2,2.1,2.25,2.35,2.5,2.6,2.75,2.85,3]);console.log('PASS all 16 Nanny and 13 Hearth speed choices, including 1.95x.');
+assert.deepEqual(Array.from(run("breedingSpeedValues('nanny')")),[1,1.25,1.35,1.4,1.45,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2]);assert.deepEqual(Array.from(run("breedingSpeedValues('hearth')")),[1,1.5,1.75,1.85,2,2.1,2.2,2.25,2.35,2.45,2.5,2.6,2.7,2.75,2.85,2.95,3]);console.log('PASS all 16 Nanny and 17 Hearth speed choices, including 1.95x.');
 
 for(const t of ['perfect','alpha','costume','spectral','mirage','midnight','gilded','glitched'])el('#require-'+t).value='any';ctx.state={p:{shiny:.17,umbral:.09,prismana:.03,perfect:.21,alpha:1/64,costume:0,spectral:.04,mirage:.07,midnight:.09,gilded:.08,glitched:.06},exclusive:false};
 const mass=run('breedingPreviewDefinitions().reduce((sum,d)=>sum+constrainedVariantChance(state,d,true),0)');assert(Math.abs(mass-1)<1e-12);const alphaMass=run("breedingPreviewDefinitions().filter(d=>d.requires.includes('alpha')).reduce((sum,d)=>sum+constrainedVariantChance(state,d,true),0)");assert(Math.abs(alphaMass-1/64)<1e-12);assert(run("babySprite({slug:'torchic'},['alpha','shiny']).includes('baby-alpha-mark')"));console.log('PASS automatic Alpha/non-Alpha outcome partition; all outcomes total 100%, Alpha outcomes total the inherited chance.');
