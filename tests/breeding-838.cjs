@@ -40,4 +40,4 @@ const compact=JSON.parse(Buffer.from(encoded.replace(/-/g,'+').replace(/_/g,'/')
 run('readBreedingParent=()=>null;syncBreeding=()=>{};renderBreedingPenTabs=()=>{};renderAllBreedingPens=()=>{};');
 const select=element('#breed-server-tag');select.type='select-one';select.tagName='SELECT';select.options=[{value:'false'},{value:'true'}];select.value='true';
 context.oldPen={fields:{},families:{}};run('applyBreedingPen(oldPen)');assert.equal(select.value,'false');
-console.log('PASS 0.83.8 Manaphy/Phione compatibility, legendary exclusions, Gamer-tag odds/windows, per-pen isolation and old-link defaults.');
+console.log('PASS 0.83.9 Manaphy/Phione compatibility, legendary exclusions, Gamer-tag odds/windows, per-pen isolation and old-link defaults.');

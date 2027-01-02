@@ -22,7 +22,7 @@ function breedingRaster(src,season='',shiny=false){
 }
 function hydrateBreedingSprites(root=document){root.querySelectorAll('img[data-breed-season]').forEach(img=>{const src=img.dataset.breedSource,season=img.dataset.breedSeason;breedingRaster(src,season,img.dataset.breedShiny==='true').then(canvas=>{if(!img.isConnected)return;img.src=canvas.toDataURL('image/png');img.parentElement.classList.add('season-ready');img.parentElement.style.setProperty('--baby-mask',`url('${img.src}')`);}).catch(()=>{img.title='Seasonal preview unavailable; base artwork shown.';});});}
 
-// Still-image look filters: coefficients and palettes follow Tallgrass 0.83.8
+// Still-image look filters: coefficients and palettes follow Tallgrass 0.83.9
 // Sprite-CKXfj1eC.js / index-DgQ8Yzl8.css. A PNG captures one fixed phase;
 // it does not reproduce the game's animated ripples, moving facets or particles.
 function breedingFilterPixel(rgb,operations){

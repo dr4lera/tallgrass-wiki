@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const context=vm.createContext({});vm.runInContext(fs.readFileSync('breeding.js','utf8'),context);
 const run=code=>vm.runInContext(code,context);
-// Independent transcription of the 0.83.8 native _f/bf and Hearth bonus tables.
+// Independent transcription of the 0.83.9 native _f/bf and Hearth bonus tables.
 // Regression: Midnight is not in native gf=['spectral','mirage'].
 const nativeBonus=(p,kind)=>{
  const table=kind==='nanny'?{shiny:.1,umbral:.15,prismana:.2,season:.15,spectral:.2}:{shiny:.25,umbral:.35,prismana:.5,season:.35,spectral:.5};
@@ -25,4 +25,4 @@ assert.equal(run("breedingSupportSpeed('hearth',{base:2,season:'spectral'})"),2.
 assert.equal(run("breedingSupportSpeed('nanny',{base:1,shiny:true})"),1);
 assert.equal(run("breedingSupportSpeed('nanny',{base:1.5,gilded:true,alpha:true,perfect:true})"),1.5);
 assert.equal(run("breedingSpeedValues('nanny').includes(1.95)"),true);
-console.log(`PASS ${cases} native 0.83.8 Nanny/Hearth comparisons, Midnight-specific bonuses, caps and non-bonus traits.`);
+console.log(`PASS ${cases} native 0.83.9 Nanny/Hearth comparisons, Midnight-specific bonuses, caps and non-bonus traits.`);
